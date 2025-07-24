@@ -70,13 +70,4 @@ return {
       -- Adding omnisharp support
     end
   },
-  {
-    -- The snippet expansion engine
-    "L3MON4D3/LuaSnip",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp", -- Bridges cmp and autocomplete lsp features
-      "saadparwaiz1/cmp_luasnip", -- Compatibility with cmp
-      "rafamadriz/friendly-snippets", -- Nice vscode style snippets
-    },
-  },
 }
