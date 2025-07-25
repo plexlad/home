@@ -1,5 +1,6 @@
 return {
   "niuiic/terminal.nvim",
+  event = "VeryLazy",
   config = function ()
     local open_vs_term = function ()
       vim.cmd("vsplit")

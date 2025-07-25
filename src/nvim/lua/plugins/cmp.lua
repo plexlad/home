@@ -2,6 +2,7 @@ return {
   {
     -- The actual completion engine
     "hrsh7th/nvim-cmp",
+    event = "InsertEnter",
     config = function ()
       local cmp = require("cmp")
       local luasnip = require("luasnip")
