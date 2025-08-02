@@ -64,9 +64,16 @@ if [ "$TMUX" = "" ]; then tmux; fi
     executable = true;
   };
 
-  # Music Player Damon FLAC!
+  # Music Player Damon (FLAC!) (MPD)
   home.file."${home.homeDirectory}/.config/mpd/mpd.conf" = {
     source = ./src/mpd/mpd.conf;
+    executable = true;
+  };
+
+  # RMPC (mpd client)
+  home.file."${home.homeDirectory}/.config/rmpc" = {
+    source  = ./src/rmpc;
+    resource = true;
     executable = true;
   };
 
