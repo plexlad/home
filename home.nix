@@ -65,9 +65,8 @@ if [ "$TMUX" = "" ]; then tmux; fi
   };
 
   # Music Player Damon FLAC!
-  home.file."${home.homeDirectory}/.config/mpd" = {
-    source = ./src/mpd;
-    recursive = true;
+  home.file."${home.homeDirectory}/.config/mpd/mpd.conf" = {
+    source = ./src/mpd/mpd.conf;
     executable = true;
   };
 
@@ -173,9 +172,10 @@ bind-key l select-panel -R
     k9s
 
     # Fun
-    spot
-    mpd
-    #opencode # Build having errors
+    spot # Spotify music listening
+    mpd  # Local music listening
+    rmpc # Local music listneing client
+    # goose-cli # AI CLI
   ];
 
   home.sessionVariables = {
