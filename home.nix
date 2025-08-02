@@ -64,6 +64,13 @@ if [ "$TMUX" = "" ]; then tmux; fi
     executable = true;
   };
 
+  # Music Player Damon FLAC!
+  home.file."${home.homeDirectory}/.config/mpd" = {
+    source = ./src/mpd;
+    recursive = true;
+    executable = true;
+  };
+
   # Multiplexer config
   programs.tmux = {
     enable = true;
@@ -120,7 +127,6 @@ bind-key l select-panel -R
   programs.git = {
     enable = true;
     userName = "plexlad";
-    userEmail = "brock@tylerjsmith.me";
   };
 
   # Tools
