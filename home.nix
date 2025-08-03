@@ -73,7 +73,7 @@ if [ "$TMUX" = "" ]; then tmux; fi
   # RMPC (mpd client)
   home.file."${home.homeDirectory}/.config/rmpc" = {
     source  = ./src/rmpc;
-    resource = true;
+    recursive = true;
     executable = true;
   };
 
