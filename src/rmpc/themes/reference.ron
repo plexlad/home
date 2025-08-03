@@ -55,13 +55,13 @@
     song_table_format: [
         (
             prop: (kind: Property(Artist),
-                default: (kind: Text("Unknown"))
+                default: (kind: Text("Unknown Artist"))
             ),
             width: "20%",
         ),
         (
             prop: (kind: Property(Title),
-                default: (kind: Text("Unknown"))
+                default: (kind: Text("Unknown Title"))
             ),
             width: "35%",
         ),
@@ -95,10 +95,6 @@
                 pane: Pane(TabContent),
                 size: "100%",
             ),
-            (
-                pane: Pane(ProgressBar),
-                size: "1",
-            ),
         ],
     ),
     header: (
@@ -106,7 +102,7 @@
             (
                 left: [
                     (kind: Text("["), style: (fg: "yellow", modifiers: "Bold")),
-                    (kind: Property(Status(StateV2(playing_label: "Playing", paused_label: "Paused", stopped_label: "Stopped"))), style: (fg: "yellow", modifiers: "Bold")),
+                    (kind: Property(Status(StateV2(playing_label: "", paused_label: "", stopped_label: ""))), style: (fg: "yellow", modifiers: "Bold")),
                     (kind: Text("]"), style: (fg: "yellow", modifiers: "Bold"))
                 ],
                 center: [
