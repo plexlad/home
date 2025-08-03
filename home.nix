@@ -33,6 +33,8 @@ if [ "$TMUX" = "" ]; then tmux; fi
 '';
   };
 
+  # TODO Make these files more concise and automatic
+
 	# powerlevel10k settings
   home.file."${home.homeDirectory}/.p10k.zsh" = { source = ./src/zsh/.p10k.zsh; executable = true; };
 
@@ -42,39 +44,39 @@ if [ "$TMUX" = "" ]; then tmux; fi
   # Taskwarrior
   home.file."${home.homeDirectory}/.taskrc" = {
     source = ./src/.taskrc; 
-    executable = true; 
   };
 
   # Opencode
   home.file."${home.homeDirectory}/.config/opencode" = {
     source = ./src/opencode;
     recursive = true;
-    executable = true; 
   };
 
   # Neovim
   home.file."${home.homeDirectory}/.config/nvim/init.lua" = {
     source = ./src/nvim/init.lua;
-    executable = true;
   };
 
   home.file."${home.homeDirectory}/.config/nvim/lua" = {
     source = ./src/nvim/lua;
     recursive = true;
-    executable = true;
   };
 
   # Music Player Damon (FLAC!) (MPD)
   home.file."${home.homeDirectory}/.config/mpd/mpd.conf" = {
     source = ./src/mpd/mpd.conf;
-    executable = true;
   };
 
   # RMPC (mpd client)
   home.file."${home.homeDirectory}/.config/rmpc" = {
     source  = ./src/rmpc;
     recursive = true;
-    executable = true;
+  };
+
+  # Ghostty
+  home.file."${home.homeDirectory}/.config/ghostty" = {
+    source = ./src/ghostty;
+    recursive = true;
   };
 
   # Multiplexer config
