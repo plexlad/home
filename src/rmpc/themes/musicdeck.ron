@@ -3,77 +3,66 @@
 #![enable(unwrap_variant_newtypes)]
 (
     default_album_art_path: None,
-    show_song_table_header: true,
-    draw_borders: false,
-    format_tag_separator: " | ",
+    show_song_table_header: false,
+    draw_borders: true,
     browser_column_widths: [20, 38, 42],
-    background_color: None,
     text_color: None,
-    header_background_color: None,
-    modal_background_color: None,
-    modal_backdrop: false,
-    preview_label_style: (fg: "yellow"),
-    preview_metadata_group_style: (fg: "yellow", modifiers: "Bold"),
     tab_bar: (
         enabled: true,
-        active_style: (fg: "black", bg: "blue", modifiers: "Bold"),
-        inactive_style: (),
+        active_style: (fg: "black", modifiers: "Bold"),
+        inactive_style: (fg: "green", modifiers: ""),
     ),
-    highlighted_item_style: (fg: "blue", modifiers: "Bold"),
-    current_item_style: (fg: "black", bg: "blue", modifiers: "Bold"),
-    borders_style: (fg: "blue"),
-    highlight_border_style: (fg: "blue"),
+    highlighted_item_style: (fg: "red", modifiers: "Bold"),
+    current_item_style: (fg: "black", bg: "green", modifiers: "Bold"),
+    borders_style: (fg: "blue", modifiers: "Bold"),
+    highlight_border_style: (fg: "green"),
     symbols: (
         song: "",
         dir: "",
         playlist: "",
         marker: "󰄳",
         ellipsis: "...",
-        song_style: None,
-        dir_style: None,
-        playlist_style: None,
-    ),
-    level_styles: (
-        info: (fg: "blue", bg: "black"),
-        warn: (fg: "yellow", bg: "black"),
-        error: (fg: "red", bg: "black"),
-        debug: (fg: "light_green", bg: "black"),
-        trace: (fg: "magenta", bg: "black"),
     ),
     progress_bar: (
-        symbols: ["[", "█", "█", " ", "]"],
+        symbols: ["█", "█", "█", ],
         track_style: (fg: "#1e2030"),
-        elapsed_style: (fg: "blue"),
-        thumb_style: (fg: "blue", bg: "#1e2030"),
+        elapsed_style: (fg: "dark_gray"),
+        thumb_style: (fg: "white", bg: "black"),
     ),
     scrollbar: (
         symbols: ["", "", "", ""],
-        track_style: (),
-        ends_style: (),
-        thumb_style: (fg: "blue"),
+        track_style: (fg: "white"),
+        ends_style: (fg: "white"),
+        thumb_style: (fg: "white"),
     ),
     song_table_format: [
         (
-            prop: (kind: Property(Artist),
-                default: (kind: Text("Unknown Artist"))
+            prop: (
+                kind: Property(Title),
+                style: (fg: "white"),
+                default: (kind: Property(Filename), style: (fg: "dark_gray")),
             ),
-            width: "20%",
+            width: "50%",
         ),
         (
-            prop: (kind: Property(Title),
-                default: (kind: Text("Unknown Title"))
+            prop: (
+                kind: Property(Artist),
+                style: (fg: "white"),
+                default: (kind: Text("Unknown Artist"), style: (fg: "dark_gray")),
             ),
-            width: "35%",
+            width: "25%",
         ),
         (
-            prop: (kind: Property(Album), style: (fg: "white"),
-                default: (kind: Text("Unknown Album"), style: (fg: "white"))
+            prop: (
+                kind: Property(Album),
+                style: (fg: "white"),
+                default: (kind: Text("Unknown Album"), style: (fg: "dark_gray"))
             ),
-            width: "30%",
+            width: "25%",
         ),
         (
             prop: (kind: Property(Duration),
-                default: (kind: Text("-"))
+                default: (kind: Text("-")),
             ),
             width: "15%",
             alignment: Right,
@@ -91,11 +80,11 @@
                         (size: "20", pane: Pane(AlbumArt)),
                         (
                              size: "100%",
+                             borders: "ALL",
                              pane: Split(
                                  direction: Vertical,
                                  panes: [
-                                     (size: "1", pane: Pane(Tabs)),
-                                     (size: "2", pane: Pane(Header)),
+                                     (size: "5", pane: Pane(Header)),
                                      (size: "1", pane: Pane(ProgressBar)),
                                  ],
                              ),
@@ -104,6 +93,12 @@
                 ),
             ),
             (
+                borders: "NONE",
+                size: "3",
+                pane: Pane(Tabs),
+            ),
+            (
+                borders: "ALL",
                 pane: Pane(TabContent),
                 size: "100%",
             ),
@@ -113,18 +108,18 @@
         rows: [
             (
                 left: [
-                    (kind: Text("["), style: (fg: "yellow", modifiers: "Bold")),
                     (kind: Property(Status(StateV2(playing_label: "", paused_label: "", stopped_label: ""))), style: (fg: "yellow", modifiers: "Bold")),
-                    (kind: Text("]"), style: (fg: "yellow", modifiers: "Bold"))
                 ],
                 center: [
-                    (kind: Property(Song(Title)), style: (modifiers: "Bold"),
-                        default: (kind: Text("No Song"), style: (modifiers: "Bold"))
+                    (
+                        kind: Property(Song(Title)), style: (modifiers: "Bold"),
+                        default: (kind: Text("No Song"), style: (fg: "gray"))
                     )
                 ],
                 right: [
-                    (kind: Property(Widget(ScanStatus)), style: (fg: "blue")),
-                    (kind: Property(Widget(Volume)), style: (fg: "blue"))
+                    (kind: Property(Widget(ScanStatus)), style: (fg: "white")),
+                    (kind: Text("  ")),
+                    (kind: Property(Status(Volume)), style: (fg: "white"))
                 ]
             ),
             (
@@ -132,9 +127,6 @@
                     (kind: Property(Status(Elapsed))),
                     (kind: Text(" / ")),
                     (kind: Property(Status(Duration))),
-                    (kind: Text(" (")),
-                    (kind: Property(Status(Bitrate))),
-                    (kind: Text(" kbps)"))
                 ],
                 center: [
                     (kind: Property(Song(Artist)), style: (fg: "yellow", modifiers: "Bold"),
@@ -146,13 +138,35 @@
                     )
                 ],
                 right: [
-                    (
-                        kind: Property(Widget(States(
-                            active_style: (fg: "white", modifiers: "Bold"),
-                            separator_style: (fg: "white")))
-                        ),
-                        style: (fg: "dark_gray")
-                    ),
+                    (kind: Property(Status(RepeatV2(
+                            on_label: " ",
+                            off_label: " ",
+                            on_style: (fg: "white"),
+                            off_style: (fg: "dark_gray"),
+                    )))),
+                    (kind: Text(" / "), style: (fg: "white")),
+                    (kind: Property(Status(RandomV2(
+                            on_label: " ",
+                            off_label: " ",
+                            on_style: (fg: "white"),
+                            off_style: (fg: "dark_gray"),
+                    )))),
+                    (kind: Text(" / "), style: (fg: "white")),
+                    (kind: Property(Status(ConsumeV2(
+                            on_label: " ",
+                            off_label: " ",
+                            oneshot_label: "1",
+                            on_style: (fg: "white"),
+                            off_style: (fg: "dark_gray"),
+                    )))),
+                    (kind: Text(" / "), style: (fg: "white")),
+                    (kind: Property(Status(SingleV2(
+                            on_label: " ",
+                            off_label: " ",
+                            oneshot_label: "1",
+                            on_style: (fg: "white"),
+                            off_style: (fg: "dark_gray"),
+                    )))),
                 ]
             ),
         ],
