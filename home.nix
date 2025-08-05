@@ -1,9 +1,36 @@
 { config, pkgs, ... }:
-rec {
+let 
+  dirs = {
+    home = "/home/user";
+    config = "/home/user/.config";
+  };
+
+  filesToMap = {
+    home = {
+      "${dirs.home}/.p10k.zsh" = ./src/zsh/.p10k.zsh;
+      "${dirs.config}/nvim/init.lua" = ./src/nvim/init.lua;
+      "${dirs.config}/nvim/lua" = ./src/nvim/lua;
+      "${dirs.config}/mpd/mpd.conf" = ./src/mpd/mpd.conf;
+      "${dirs.config}/rmpc" = ./src/rmpc;
+      "${dirs.config}/ghostty" = ./src/ghostty;
+    };
+  };
+
+  toSource = configDirName: dotfilesPath: {
+    source = dotfilesPath;
+    recursive = true; 
+  };
+in {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "user";
-  home.homeDirectory = "/home/user"; # DO NOT ADD AN ENDING SLASH HERE
+  home.homeDirectory = dirs.home; # DO NOT ADD AN ENDING SLASH HERE
+  
+  # Make home file really concise
+  home.file = pkgs.lib.mapAttrs toSource filesToMap.home;
+
+  # SSH
+  programs.ssh.enable = true;
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -31,52 +58,6 @@ export KUBECONFIG=$HOME/.kube/config
 
 if [ "$TMUX" = "" ]; then tmux; fi
 '';
-  };
-
-  # TODO Make these files more concise and automatic
-
-	# powerlevel10k settings
-  home.file."${home.homeDirectory}/.p10k.zsh" = { source = ./src/zsh/.p10k.zsh; executable = true; };
-
-  # Custom scripts
-  home.file."${home.homeDirectory}/.scripts" = { source = ./src/scripts; executable = true; };
-
-  # Taskwarrior
-  home.file."${home.homeDirectory}/.taskrc" = {
-    source = ./src/.taskrc; 
-  };
-
-  # Opencode
-  home.file."${home.homeDirectory}/.config/opencode" = {
-    source = ./src/opencode;
-    recursive = true;
-  };
-
-  # Neovim
-  home.file."${home.homeDirectory}/.config/nvim/init.lua" = {
-    source = ./src/nvim/init.lua;
-  };
-
-  home.file."${home.homeDirectory}/.config/nvim/lua" = {
-    source = ./src/nvim/lua;
-    recursive = true;
-  };
-
-  # Music Player Damon (FLAC!) (MPD)
-  home.file."${home.homeDirectory}/.config/mpd/mpd.conf" = {
-    source = ./src/mpd/mpd.conf;
-  };
-
-  # RMPC (mpd client)
-  home.file."${home.homeDirectory}/.config/rmpc" = {
-    source  = ./src/rmpc;
-    recursive = true;
-  };
-
-  # Ghostty
-  home.file."${home.homeDirectory}/.config/ghostty" = {
-    source = ./src/ghostty;
-    recursive = true;
   };
 
   # Multiplexer config
@@ -152,7 +133,7 @@ bind-key l select-panel -R
     hydroxide # Bridge with protonmail
 
     # window manager
-    #swayfx
+    #sway
     #waybar
     #yofi
     
@@ -170,7 +151,6 @@ bind-key l select-panel -R
     ruby
     php84Packages.composer
     php
-    python313Packages.pip
     nil
     rustup
     trunk
@@ -191,7 +171,4 @@ bind-key l select-panel -R
     EDITOR = "nvim";
     KUBECONFIG = "~/.kube/config";
   };
-
-  # SSH
-  programs.ssh.enable = true;
 }
