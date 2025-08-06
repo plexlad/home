@@ -3,13 +3,29 @@ let
   username = "user";
   hostname = pkgs.lib.strings.trim (builtins.readFile "/etc/hostname");
 
+  # Adds configuration options based on the host
+  # Needs options per edited files
   hostOptions = {
-    armdeck = {
-      src = ./src/sway/config;
-      options = {
-        swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
-      };
-    };
+    # Thinkpad x13s
+    armdeck = [ 
+      {
+        from = ./src/sway/config;
+        to = "${dirs.config}/sway/config";
+        options = {
+          swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
+        };
+      }
+    ];
+    # Literally the default
+    default = [
+      {
+        from = ./src/sway/config;
+        to = "${dirs.config}/sway/config";
+        options = {
+          swayOutput = '''';
+        };
+      }
+    ];
   };
 
   dirs = {
@@ -25,7 +41,6 @@ let
       "${dirs.config}/mpd/mpd.conf" = ./src/mpd/mpd.conf;
       "${dirs.config}/rmpc" = ./src/rmpc;
       "${dirs.config}/ghostty" = ./src/ghostty;
-#      "${dirs.config}/sway/config" = ./src/sway/config;
     };
   };
 
@@ -34,17 +49,34 @@ let
     source = dotfilesPath;
     recursive = true;
   };
- 
+
+  processHostOption = entry: {
+    name = entry.to;
+    value = {
+      source = pkgs.substitute {
+        src = entry.from;
+        substitutions = 
+          builtins.concatLists (
+            builtins.map (optionName: [
+              "--subst-var-by"
+              optionName
+              entry.options.${optionName}
+            ]) (builtins.attrNames entry.options)
+          );
+      };
+    };
+  };
+
+  optionToHomeFiles = option: builtins.listToAttrs (
+    builtins.map processHostOption option
+  );
+
+  templatedHomeFiles = 
+    if builtins.hasAttr hostname hostOptions
+    then optionToHomeFiles hostOptions.${hostname}
+    else optionToHomeFiles hostOptions.default;
   # Fancy scripting magic
   homeFiles = pkgs.lib.mapAttrs toSource filesToMap.home;
-  templatedHomeFiles."${dirs.config}/sway/config".source = pkgs.substitute { 
-    src = hostOptions.${hostname}.src; 
-    substitutions = [
-      "--subst-var-by"
-      "swayOutput"
-      hostOptions.${hostname}.options.swayOutput 
-    ];
-  };
 in {
   # You should not change this value, even if you update Home Manager. If you do
   # want to update the value, then make sure to first check the Home Manager
