@@ -202,7 +202,7 @@ bar {
 }
 
 for_window [title="^.*"] title_format ""
-default_border pixel 3
-default_floating_border pixel 3
+default_border pixel 5
+default_floating_border pixel 5
 
 include /etc/sway/config.d/*
