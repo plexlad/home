@@ -201,7 +201,9 @@ bar {
   swaybar_command waybar
 }
 
-default_border pixel 3
-default_floating_border pixel 3
+default_border none
+for_window [title="^.*"] title_format ""
+default_border normal 0
+default_floating_border normal 0
 
 include /etc/sway/config.d/*
