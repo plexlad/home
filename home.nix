@@ -1,8 +1,10 @@
 { config, pkgs, ... }:
 let 
+  username = "user";
+
   dirs = {
-    home = "/home/user";
-    config = "/home/user/.config";
+    home = "/home/${username}";
+    config = "/home/${username}/.config";
   };
 
   filesToMap = {
@@ -13,14 +15,21 @@ let
       "${dirs.config}/mpd/mpd.conf" = ./src/mpd/mpd.conf;
       "${dirs.config}/rmpc" = ./src/rmpc;
       "${dirs.config}/ghostty" = ./src/ghostty;
+      "${dirs.config}/sway" = ./src/sway;
     };
   };
 
+  # Used to map files to their source paths
   toSource = configDirName: dotfilesPath: {
     source = dotfilesPath;
-    recursive = true; 
+    recursive = true;
   };
-in {
+in {  
+  # You should not change this value, even if you update Home Manager. If you do
+  # want to update the value, then make sure to first check the Home Manager
+  # release notes.
+  home.stateVersion = "24.11"; # Please read the comment before changing.
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "user";
@@ -31,15 +40,6 @@ in {
 
   # SSH
   programs.ssh.enable = true;
-
-  # This value determines the Home Manager release that your configuration is
-  # compatible with. This helps avoid breakage when a new Home Manager release
-  # introduces backwards incompatible changes.
-  #
-  # You should not change this value, even if you update Home Manager. If you do
-  # want to update the value, then make sure to first check the Home Manager
-  # release notes.
-  home.stateVersion = "24.11"; # Please read the comment before changing.
 
   # Self update
   programs.home-manager.enable = true;
@@ -133,9 +133,10 @@ bind-key l select-panel -R
     hydroxide # Bridge with protonmail
 
     # window manager
-    #sway
-    #waybar
-    #yofi
+    # Make sure to install sway!
+    ly
+    wofi
+    waybar
     
     # For coding purposes
     tree-sitter # Used with neovim grammars
@@ -154,6 +155,7 @@ bind-key l select-panel -R
     nil
     rustup
     trunk
+    zig
 
     # Kubernetes development
     kubectl
