@@ -1,6 +1,14 @@
 { config, pkgs, ... }:
 let 
   username = "user";
+  hostname = builtins.readFile "/etc/hostname";
+
+  hostOptions = {
+    "acerdeck" = {
+      src = ./src/sway/config;
+      swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
+    };
+  };
 
   dirs = {
     home = "/home/${username}";
@@ -15,7 +23,7 @@ let
       "${dirs.config}/mpd/mpd.conf" = ./src/mpd/mpd.conf;
       "${dirs.config}/rmpc" = ./src/rmpc;
       "${dirs.config}/ghostty" = ./src/ghostty;
-      "${dirs.config}/sway" = ./src/sway;
+#      "${dirs.config}/sway/config" = ./src/sway/config;
     };
   };
 
@@ -24,7 +32,11 @@ let
     source = dotfilesPath;
     recursive = true;
   };
-in {  
+  
+  # Make home file really concise
+  homeFiles = pkgs.lib.mapAttrs toSource filesToMap.home;
+  templatedHomeFiles."${dirs.config}/sway/config".source = pkgs.substituteAll hostOptions."${hostname}";
+in {
   # You should not change this value, even if you update Home Manager. If you do
   # want to update the value, then make sure to first check the Home Manager
   # release notes.
@@ -34,9 +46,7 @@ in {
   # manage.
   home.username = "user";
   home.homeDirectory = dirs.home; # DO NOT ADD AN ENDING SLASH HERE
-  
-  # Make home file really concise
-  home.file = pkgs.lib.mapAttrs toSource filesToMap.home;
+  home.file = homeFiles // templatedHomeFiles;
 
   # SSH
   programs.ssh.enable = true;
@@ -133,10 +143,13 @@ bind-key l select-panel -R
     hydroxide # Bridge with protonmail
 
     # window manager
-    # Make sure to install sway!
+    # Make sure to install sway on your distro!
     ly
     wofi
     waybar
+    swaylock
+    mpvpaper
+    waypaper
     
     # For coding purposes
     tree-sitter # Used with neovim grammars
