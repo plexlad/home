@@ -1,12 +1,14 @@
 { config, pkgs, ... }:
 let 
   username = "user";
-  hostname = builtins.readFile "/etc/hostname";
+  hostname = pkgs.lib.strings.trim (builtins.readFile "/etc/hostname");
 
   hostOptions = {
-    "acerdeck" = {
+    armdeck = {
       src = ./src/sway/config;
-      swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
+      options = {
+        swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
+      };
     };
   };
 
@@ -32,10 +34,17 @@ let
     source = dotfilesPath;
     recursive = true;
   };
-  
-  # Make home file really concise
+ 
+  # Fancy scripting magic
   homeFiles = pkgs.lib.mapAttrs toSource filesToMap.home;
-  templatedHomeFiles."${dirs.config}/sway/config".source = pkgs.substituteAll hostOptions."${hostname}";
+  templatedHomeFiles."${dirs.config}/sway/config".source = pkgs.substitute { 
+    src = hostOptions.${hostname}.src; 
+    substitutions = [
+      "--subst-var-by"
+      "swayOutput"
+      hostOptions.${hostname}.options.swayOutput 
+    ];
+  };
 in {
   # You should not change this value, even if you update Home Manager. If you do
   # want to update the value, then make sure to first check the Home Manager
@@ -44,7 +53,7 @@ in {
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "user";
+  home.username = username;
   home.homeDirectory = dirs.home; # DO NOT ADD AN ENDING SLASH HERE
   home.file = homeFiles // templatedHomeFiles;
 
