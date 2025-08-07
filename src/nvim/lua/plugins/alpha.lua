@@ -59,7 +59,7 @@ return {
           },
           opts = {
             position = "center",
-            hl = "Type",
+            hl = "Conditional",
           },
         },
         { type = "padding", val = 2 },
