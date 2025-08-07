@@ -1,10 +1,11 @@
 {
   config,
   pkgs,
+  username,
+  hostname,
   ...
 }: let
-  username = "user";
-  hostname = pkgs.lib.strings.trim (builtins.readFile "/etc/hostname");
+  # Username and hostname are entered as args
 
   # Adds configuration options based on the host
   # Needs options per edited files
@@ -219,6 +220,8 @@ in {
 
     # window manager
     # Make sure to install sway on your distro!
+    #sway
+    swayfx # For the eye candy
     ly
     wofi
     waybar

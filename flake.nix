@@ -16,12 +16,18 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in {
       homeConfigurations = {
-        "user" = home-manager.lib.homeManagerConfiguration {
+        "user@armdeck" = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
 
           # Specify your home configuration modules here, for example,
           # the path to your home.nix.
-          modules = [ ./home.nix ];
+          modules = [ 
+            ./home.nix
+            {
+              _module.args.username = "user";
+              _module.args.hostname = "armdeck";
+            }
+          ];
 
           # Optionally use extraSpecialArgs
           # to pass through arguments to home.nix
