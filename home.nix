@@ -22,7 +22,7 @@
         from = ./src/ghostty/config;
         to = "${dirs.config}/ghostty/config";
         options = {
-          theme = "Builtin Solarized Dark";
+          theme = "dark:Builtin Solarized Dark,light:Builtin Solarized Light";
         };
       }
     ];
@@ -40,7 +40,7 @@
         from = ./src/ghostty/config;
         to = "${dirs.config}/ghostty/config";
         options = {
-          theme = "everforest-dark";
+          theme = "dark:everforest-dark,light:everforest-light";
         };
       }
     ];
