@@ -221,7 +221,6 @@ in {
     # window manager
     # Make sure to install sway on your distro!
     #sway
-    swayfx # For the eye candy
     ly
     wofi
     waybar
