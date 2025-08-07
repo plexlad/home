@@ -22,7 +22,7 @@
         from = ./src/ghostty/config;
         to = "${dirs.config}/ghostty/config";
         options = {
-          theme = "everforest-dark";
+          theme = "Builtin Solarized Dark";
         };
       }
     ];
@@ -40,7 +40,7 @@
         from = ./src/ghostty/config;
         to = "${dirs.config}/ghostty/config";
         options = {
-          theme = "gruvbox";
+          theme = "everforest-dark";
         };
       }
     ];
@@ -122,8 +122,6 @@ in {
     ls = "eza";
     ll = "eza -alh";
     t = "tmux";
-    cd = "z";
-    z = "zoxide";
   };
 
   # Shell configuration (don't forget to set shell to zsh!)
@@ -131,14 +129,17 @@ in {
     autosuggestion.enable = true;
     enable = true;
     # Includes powerlevel10k, scripts, kubectl setup, and zoxide setup
-    initExtra = ''
+    initContent = ''
       source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
       source ~/.p10k.zsh
+      ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#586e75'
+
+      source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
 
       export PATH=$PATH:$HOME/.arkade/bin/:$HOME/.scripts
       export KUBECONFIG=$HOME/.kube/config
 
-      eval $(zoxide init zsh)
+      eval $(zoxide init --cmd cd zsh)
     '';
   };
 

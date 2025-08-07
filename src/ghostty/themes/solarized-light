@@ -1,0 +1,35 @@
+# Solarized Light theme
+background = fdf6e3
+foreground = 657b83
+
+# Black
+palette = 0=eee8d5
+palette = 8=fdf6e3
+
+# Red
+palette = 1=dc322f
+palette = 9=cb4b16
+
+# Green
+palette = 2=859900
+palette = 10=93a1a1
+
+# Yellow
+palette = 3=b58900
+palette = 11=839496
+
+# Blue
+palette = 4=268bd2
+palette = 12=6c71c4
+
+# Magenta
+palette = 5=d33682
+palette = 13=586e75
+
+# Cyan
+palette = 6=2aa198
+palette = 14=073642
+
+# White
+palette = 7=002b36
+palette = 15=073642
