@@ -1,11 +1,8 @@
-# /home/user/.config/ghostty/config
-# Run `ghostty +show-config --default --docs` to view a list of
-
-theme = GruvboxDark
+theme = "@theme@"
 
 cursor-style = block
 cursor-style-blink = false
 
-# background-opacity = 0.5
-# background-blur = 20
+background-opacity = 0.8
+background-blur = 20
 window-decoration = auto

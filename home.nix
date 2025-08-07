@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
-let 
+{
+  config,
+  pkgs,
+  ...
+}: let
   username = "user";
   hostname = pkgs.lib.strings.trim (builtins.readFile "/etc/hostname");
 
@@ -7,7 +10,7 @@ let
   # Needs options per edited files
   hostOptions = {
     # Thinkpad x13s
-    armdeck = [ 
+    armdeck = [
       {
         from = ./src/sway/config;
         to = "${dirs.config}/sway/config";
@@ -15,7 +18,15 @@ let
           swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
         };
       }
+      {
+        from = ./src/ghostty/config;
+        to = "${dirs.config}/ghostty/config";
+        options = {
+          theme = "everforest-dark";
+        };
+      }
     ];
+
     # Literally the default
     default = [
       {
@@ -23,6 +34,13 @@ let
         to = "${dirs.config}/sway/config";
         options = {
           swayOutput = '''';
+        };
+      }
+      {
+        from = ./src/ghostty/config;
+        to = "${dirs.config}/ghostty/config";
+        options = {
+          theme = "gruvbox";
         };
       }
     ];
@@ -40,7 +58,7 @@ let
       "${dirs.config}/nvim/lua" = ./src/nvim/lua;
       "${dirs.config}/mpd/mpd.conf" = ./src/mpd/mpd.conf;
       "${dirs.config}/rmpc" = ./src/rmpc;
-      "${dirs.config}/ghostty" = ./src/ghostty;
+      "${dirs.config}/ghostty/themes" = ./src/ghostty/themes;
     };
   };
 
@@ -50,28 +68,30 @@ let
     recursive = true;
   };
 
+  # Used to process a host option into the home file format
   processHostOption = entry: {
     name = entry.to;
     value = {
       source = pkgs.substitute {
         src = entry.from;
-        substitutions = 
-          builtins.concatLists (
-            builtins.map (optionName: [
-              "--subst-var-by"
-              optionName
-              entry.options.${optionName}
-            ]) (builtins.attrNames entry.options)
-          );
+        substitutions = builtins.concatLists (
+          builtins.map (optionName: [
+            "--subst-var-by"
+            optionName
+            entry.options.${optionName}
+          ]) (builtins.attrNames entry.options)
+        );
       };
     };
   };
 
-  optionToHomeFiles = option: builtins.listToAttrs (
-    builtins.map processHostOption option
-  );
+  # Boilerplate to turn the output of processHostOption to home file format
+  optionToHomeFiles = option:
+    builtins.listToAttrs (
+      builtins.map processHostOption option
+    );
 
-  templatedHomeFiles = 
+  templatedHomeFiles =
     if builtins.hasAttr hostname hostOptions
     then optionToHomeFiles hostOptions.${hostname}
     else optionToHomeFiles hostOptions.default;
@@ -86,7 +106,7 @@ in {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = username;
-  home.homeDirectory = dirs.home; # DO NOT ADD AN ENDING SLASH HERE
+  home.homeDirectory = dirs.home;
   home.file = homeFiles // templatedHomeFiles;
 
   # SSH
@@ -95,20 +115,31 @@ in {
   # Self update
   programs.home-manager.enable = true;
 
+  # Shell Aliases
+  home.shellAliases = {
+    g = "lazygit";
+    l = "ls";
+    ls = "eza";
+    ll = "eza -alh";
+    t = "tmux";
+    cd = "z";
+    z = "zoxide";
+  };
+
   # Shell configuration (don't forget to set shell to zsh!)
   programs.zsh = {
     autosuggestion.enable = true;
     enable = true;
-    # Launch tmux automatically
+    # Includes powerlevel10k, scripts, kubectl setup, and zoxide setup
     initExtra = ''
-source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-source ~/.p10k.zsh
+      source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+      source ~/.p10k.zsh
 
-export PATH=$PATH:$HOME/.arkade/bin/:$HOME/.scripts
-export KUBECONFIG=$HOME/.kube/config
+      export PATH=$PATH:$HOME/.arkade/bin/:$HOME/.scripts
+      export KUBECONFIG=$HOME/.kube/config
 
-if [ "$TMUX" = "" ]; then tmux; fi
-'';
+      eval $(zoxide init zsh)
+    '';
   };
 
   # Multiplexer config
@@ -120,12 +151,12 @@ if [ "$TMUX" = "" ]; then tmux; fi
     mouse = true;
     newSession = true;
     extraConfig = ''
-bind-key r source-file ~/.tmux.conf
+      bind-key r source-file ~/.tmux.conf
 
-bind-key h select-panel -L
-bind-key j select-panel -D
-bind-key k select-panel -U
-bind-key l select-panel -R
+      bind-key h select-panel -L
+      bind-key j select-panel -D
+      bind-key k select-panel -U
+      bind-key l select-panel -R
     '';
     plugins = [
       {
@@ -145,7 +176,7 @@ bind-key l select-panel -R
         '';
       }
       {
-        plugin = pkgs.tmuxPlugins.mkTmuxPlugin { 
+        plugin = pkgs.tmuxPlugins.mkTmuxPlugin {
           pluginName = "tmux-gruvbox";
           version = "1-8-2025";
           src = pkgs.fetchFromGitHub {
@@ -180,8 +211,10 @@ bind-key l select-panel -R
     lazygit
     keepassxc
     tailscale
-    taskwarrior
-    hydroxide # Bridge with protonmail
+    fzf
+    zoxide
+    eza
+    fd
 
     # window manager
     # Make sure to install sway on your distro!
@@ -191,7 +224,7 @@ bind-key l select-panel -R
     swaylock
     mpvpaper
     waypaper
-    
+
     # For coding purposes
     tree-sitter # Used with neovim grammars
     gcc
@@ -207,6 +240,7 @@ bind-key l select-panel -R
     php84Packages.composer
     php
     nil
+    alejandra
     rustup
     trunk
     zig
@@ -218,7 +252,7 @@ bind-key l select-panel -R
 
     # Fun
     spot # Spotify music listening
-    mpd  # Local music listening
+    mpd # Local music listening
     rmpc # Local music listneing client
     # goose-cli # AI CLI
   ];
