@@ -9,6 +9,7 @@ return {
         -- https://github.com/nvimtools/none-ls.nvim/blob/main/doc/BUILTINS.md
         require("null-ls").builtins.formatting.stylua,
         require("null-ls").builtins.formatting.gofmt,
+        require("null-ls").builtins.formatting.alejandra,
       },
     })
   end,
