@@ -198,14 +198,20 @@ bindsym --locked XF86MonBrightnessDown exec --no-startup-id light -U 10
 
 include /etc/sway/config.d/*
 
-# Eye Candy
+# Eye Candy/Ricing/Themin'
 bar {
   swaybar_command waybar
 }
-
+#
 for_window [title="^.*"] title_format ""
 default_border pixel 5
 default_floating_border pixel 5
 
 smart_gaps off
 gaps inner 12px
+
+client.focused          #d33682 #073642 #d33682 #d33682 #d33682 
+client.focused_inactive #6c71c4 #073642 #d33682 #6c71c4 #6c71c4
+client.unfocused        #657b83 #073642 #d33682 #6c71c4 #6c71c4
+client.urgent           #dc322f #073642 #d33682 #dc322f #dc322f
+client.placeholder      #d33682 #073642 #d33682 #d33682 #d33682
