@@ -196,6 +196,8 @@ bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 bindsym --locked XF86MonBrightnessUp exec --no-startup-id light -A 10
 bindsym --locked XF86MonBrightnessDown exec --no-startup-id light -U 10
 
+include /etc/sway/config.d/*
+
 # Eye Candy
 bar {
   swaybar_command waybar
@@ -205,4 +207,5 @@ for_window [title="^.*"] title_format ""
 default_border pixel 5
 default_floating_border pixel 5
 
-include /etc/sway/config.d/*
+smart_gaps off
+gaps inner 12px

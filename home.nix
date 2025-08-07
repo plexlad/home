@@ -220,7 +220,7 @@ in {
 
     # window manager
     # Make sure to install sway on your distro!
-    #sway
+    sway
     ly
     wofi
     waybar
