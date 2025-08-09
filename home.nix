@@ -26,6 +26,13 @@
           theme = "dark:Builtin Solarized Dark,light:Builtin Solarized Light";
         };
       }
+      {
+        from = ./src/waybar/styles.css;
+        to = "${dirs.config}/waybar/styles.css";
+        options = {
+          inherit username;
+        };
+      }
     ];
 
     # Literally the default
@@ -62,7 +69,7 @@
       "mpd/mpd.conf" = ./src/mpd/mpd.conf;
       "rmpc" = ./src/rmpc;
       "ghostty/themes" = ./src/ghostty/themes;
-      "waybar" = ./src/waybar;
+      "waybar" = ./src/waybar/config;
     };
   };
 
