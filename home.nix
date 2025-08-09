@@ -55,11 +55,14 @@
   filesToMap = {
     home = {
       "${dirs.home}/.p10k.zsh" = ./src/zsh/.p10k.zsh;
-      "${dirs.config}/nvim/init.lua" = ./src/nvim/init.lua;
-      "${dirs.config}/nvim/lua" = ./src/nvim/lua;
-      "${dirs.config}/mpd/mpd.conf" = ./src/mpd/mpd.conf;
-      "${dirs.config}/rmpc" = ./src/rmpc;
-      "${dirs.config}/ghostty/themes" = ./src/ghostty/themes;
+    };
+    config = {
+      "nvim/init.lua" = ./src/nvim/init.lua;
+      "nvim/lua" = ./src/nvim/lua;
+      "mpd/mpd.conf" = ./src/mpd/mpd.conf;
+      "rmpc" = ./src/rmpc;
+      "ghostty/themes" = ./src/ghostty/themes;
+      "waybar" = ./src/waybar;
     };
   };
 
@@ -98,6 +101,7 @@
     else optionToHomeFiles hostOptions.default;
   # Fancy scripting magic
   homeFiles = pkgs.lib.mapAttrs toSource filesToMap.home;
+  configFiles = pkgs.lib.mapAttrs toSource filesToMap.config;
 in {
   # You should not change this value, even if you update Home Manager. If you do
   # want to update the value, then make sure to first check the Home Manager
@@ -109,6 +113,7 @@ in {
   home.username = username;
   home.homeDirectory = dirs.home;
   home.file = homeFiles // templatedHomeFiles;
+  xdg.configFile = configFiles;
 
   # SSH
   programs.ssh.enable = true;
