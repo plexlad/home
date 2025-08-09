@@ -69,7 +69,7 @@
       "mpd/mpd.conf" = ./src/mpd/mpd.conf;
       "rmpc" = ./src/rmpc;
       "ghostty/themes" = ./src/ghostty/themes;
-      "waybar" = ./src/waybar/config;
+      "waybar/config" = ./src/waybar/config;
     };
   };
 
