@@ -284,10 +284,16 @@ in {
     mpd # local music listening
     rmpc # local music listneing client
     # goose-cli # AI CLI
+
+    # fonts
+    maple-mono.variable
+    nerd-fonts.jetbrains-mono
   ];
 
   home.sessionVariables = {
     EDITOR = "nvim";
     KUBECONFIG = "~/.kube/config";
   };
+
+  fonts.fontconfig.enable = true;
 }

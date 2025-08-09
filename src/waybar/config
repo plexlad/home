@@ -29,7 +29,7 @@
   },
 
   "clock": {
-    "format": "{:%H:%M}",
+    "format": " {:%H:%M}",
     "tooltip": false
   },
 
@@ -39,5 +39,12 @@
     "format-disconnected": "󰤮 No Network",
     "interval": 5,
     "tooltip": false
+  },
+  
+  "pulseaudio": {
+    "scroll-step": 5,
+    "max-volume": 200,
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{icon} {volume}%",
   }
 }
