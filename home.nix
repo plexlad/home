@@ -27,8 +27,8 @@
         };
       }
       {
-        from = ./src/waybar/styles.css;
-        to = "${dirs.config}/waybar/styles.css";
+        from = ./src/waybar/style.css;
+        to = "${dirs.config}/waybar/style.css";
         options = {
           inherit username;
         };
