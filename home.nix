@@ -123,7 +123,24 @@ in {
     ls = "eza";
     ll = "eza -alh";
     t = "tmux";
+    v = "nvim";
   };
+
+  systemd.user.services.pywal16 = {
+    Unit = {
+      Description = "Restore pywal16 colorscheme";
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.pywal16}/bin/wal -R";
+    };
+    Install = {
+      WantedBy = [ "default.target" ];
+    };
+  };
+
+  systemd.user.startServices = "sd-switch";
 
   # Shell configuration (don't forget to set shell to zsh!)
   programs.zsh = {
@@ -131,16 +148,20 @@ in {
     enable = true;
     # Includes powerlevel10k, scripts, kubectl setup, and zoxide setup
     initContent = ''
+      # powerlevel10k
       source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
       source ~/.p10k.zsh
       ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#586e75'
 
-      source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-
+      # kubernetes stuff
       export PATH=$PATH:$HOME/.arkade/bin/:$HOME/.scripts
       export KUBECONFIG=$HOME/.kube/config
 
-      eval $(zoxide init --cmd cd zsh)
+      # restart pywal colors
+      (cat ~/.cache/wal/sequences &)
+      
+      # zoxide for fancy cd
+      eval $(${pkgs.zoxide} init --cmd cd zsh)
     '';
   };
 
@@ -226,9 +247,9 @@ in {
     waybar
     swaylock
     mpvpaper
-    waypaper
+    pywal16
 
-    # For coding purposes
+    # for coding purposes
     tree-sitter # Used with neovim grammars
     gcc
     go
@@ -248,15 +269,15 @@ in {
     trunk
     zig
 
-    # Kubernetes development
+    # kubernetes development
     kubectl
     arkade
     k9s
 
-    # Fun
+    # fun
     spot # Spotify music listening
-    mpd # Local music listening
-    rmpc # Local music listneing client
+    mpd # local music listening
+    rmpc # local music listneing client
     # goose-cli # AI CLI
   ];
 
