@@ -16,9 +16,7 @@ set $right l
 
 set $term ghostty
 set $file_explorer nautilus
-# Your preferred application launcher
-# Note: pass the final command to swaymsg so that the resulting window can be opened
-# on the original workspace that the command was run on.
+# Yoinked from diinki's ricing repo
 set $menu pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show drun
 
 include /etc/sway/config-vars.d/*

@@ -1,3 +1,27 @@
+@import url("file:///home/user/.cache/wal/colors-waybar.css");
+
+/* A lot of this code is yanked from diinki's ricing repo */
 * {
   font-family: Maple Mono, sans-serif;
+  border-radius: 0.5em;
+  background: transparent;
+  padding: 0;
+}
+
+window#waybar {
+  border-radius: 0.5em;
+  background: transparent;
+  padding: 0;
+  border-style: none;
+}
+
+#battery,
+#network,
+#clock,
+#custom-applauncher,
+#tray,
+#workspaces,
+#pulseaudio {
+  background: @background;
+  border-radius: 0.5em;
 }
