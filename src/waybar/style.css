@@ -6,12 +6,12 @@
   border-radius: 0.5em;
   background: transparent;
   padding: 0;
+  color: @foreground;
 }
 
 window#waybar {
   border-radius: 0.5em;
   background: transparent;
-  padding: 0;
   border-style: none;
 }
 
@@ -24,4 +24,10 @@ window#waybar {
 #pulseaudio {
   background: @background;
   border-radius: 0.5em;
+  margin: 0.5em;
+  margin-right: 0;
+}
+
+#clock {
+  margin-right: 1em;
 }

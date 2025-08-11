@@ -17,6 +17,7 @@
         to = "${dirs.config}/sway/config";
         options = {
           swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0'';
+          lightCmd = "${pkgs.light}/bin/light";
         };
       }
       {
@@ -136,6 +137,7 @@ in {
     ll = "eza -alh";
     t = "tmux";
     v = "nvim";
+    hms = "home-manager switch --flake";
   };
 
   systemd.user.services.pywal16 = {
@@ -260,6 +262,7 @@ in {
     swaylock
     mpvpaper
     pywal16
+    light
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
