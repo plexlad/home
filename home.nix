@@ -71,6 +71,7 @@
       "rmpc" = ./src/rmpc;
       "ghostty/themes" = ./src/ghostty/themes;
       "waybar/config" = ./src/waybar/config;
+      "wofi" = ./src/wofi;
     };
   };
 
