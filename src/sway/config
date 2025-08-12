@@ -214,3 +214,8 @@ client.focused_inactive $color4 $color0 $foreground $color4  $color4
 client.unfocused        $color8 $color0 $foreground $color8  $color8
 client.urgent           $color9 $color0 $foreground $color9  $color9
 client.placeholder      $color2 $color0 $foreground $color2  $color2
+
+for_window [app_id="wofi"] opacity 1.0
+
+# To update wofi colors
+exec_always ~/.local/bin/style_rofi.sh

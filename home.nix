@@ -63,6 +63,7 @@
   filesToMap = {
     home = {
       "${dirs.home}/.p10k.zsh" = ./src/zsh/.p10k.zsh;
+      "${dirs.home}/.local/bin/style_rofi.sh" = ./src/wofi/style_rofi.sh;
     };
     config = {
       "nvim/init.lua" = ./src/nvim/init.lua;
@@ -71,7 +72,7 @@
       "rmpc" = ./src/rmpc;
       "ghostty/themes" = ./src/ghostty/themes;
       "waybar/config" = ./src/waybar/config;
-      "wofi" = ./src/wofi;
+      "wofi/config" = ./src/wofi/config;
     };
   };
 
@@ -79,6 +80,7 @@
   toSource = configDirName: dotfilesPath: {
     source = dotfilesPath;
     recursive = true;
+    executable = true;
   };
 
   # Used to process a host option into the home file format
