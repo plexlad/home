@@ -218,4 +218,7 @@ client.placeholder      $color2 $color0 $foreground $color2  $color2
 for_window [app_id="wofi"] opacity 1.0
 
 # To update wofi colors
-exec_always ~/.local/bin/style_rofi.sh
+exec_always ~/.local/bin/style_wofi.sh
+
+# Get screen sharing support
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway

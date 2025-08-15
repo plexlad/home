@@ -63,7 +63,7 @@
   filesToMap = {
     home = {
       "${dirs.home}/.p10k.zsh" = ./src/zsh/.p10k.zsh;
-      "${dirs.home}/.local/bin/style_rofi.sh" = ./src/wofi/style_rofi.sh;
+      "${dirs.home}/.local/bin/style_wofi.sh" = ./src/wofi/style_wofi.sh;
     };
     config = {
       "nvim/init.lua" = ./src/nvim/init.lua;
@@ -286,6 +286,7 @@ in {
     rustup
     trunk
     zig
+    gh
 
     # kubernetes development
     kubectl
