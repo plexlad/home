@@ -266,6 +266,7 @@ in {
     mpvpaper
     pywal16
     light
+    wl-clipboard # Make clipboard work
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -287,6 +288,9 @@ in {
     trunk
     zig
     gh
+    R
+    rstudio
+    live-server # html
 
     # kubernetes development
     kubectl
