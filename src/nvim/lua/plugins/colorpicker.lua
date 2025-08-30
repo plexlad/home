@@ -8,5 +8,8 @@ return {
         lsp = true,
       },
     },
+		keys = {
+			{ "<leader>cp", "<cmd>CccPick<cr>" },
+		},
   },
 }
