@@ -1,6 +1,12 @@
 return {
   {
     "uga-rosa/ccc.nvim",
-    opts = {},
+    opts = {
+      point_char = ">",
+      highlighter = {
+        auto_enable = true,
+        lsp = true,
+      },
+    },
   },
 }
