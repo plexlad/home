@@ -268,6 +268,7 @@ in {
     light
     wl-clipboard # Make clipboard work
     grim # screenshot
+    slurp # region selection
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
