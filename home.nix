@@ -267,7 +267,7 @@ in {
     pywal16
     light
     wl-clipboard # Make clipboard work
-    watershot # screenshot
+    grim # screenshot
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
