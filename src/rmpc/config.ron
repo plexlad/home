@@ -128,10 +128,6 @@
             pane: Pane(Artists),
         ),
         (
-            name: "Albums",
-            pane: Pane(Albums),
-        ),
-        (
             name: "Playlists",
             pane: Pane(Playlists),
         ),

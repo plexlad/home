@@ -269,6 +269,7 @@ in {
     wl-clipboard # Make clipboard work
     grim # screenshot
     slurp # region selection
+    bluetuith
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -282,8 +283,6 @@ in {
     nodejs
     zulu
     ruby
-    php84Packages.composer
-    php
     nil
     alejandra
     rustup
