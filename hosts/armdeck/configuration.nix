@@ -36,9 +36,8 @@
       displayManager.gdm.enable = true;
       desktopManager.gnome.enable = true;
     };
+    gnome.gnome-keyring.enable = true;
   };
-
-  programs.zsh.enable = true;
 
   users.users.toastielad = {
     isNormalUser = true;
@@ -46,7 +45,16 @@
     shell = pkgs.zsh;
   };
 
-  programs.firefox.enable = true;
+  programs = {
+    zsh.enable = true;
+    firefox.enable = true;
+    sway = {
+      enable = true;
+      wrapperFeatures.gtk = true;
+    };
+  };
+
+  security.polkit.enable = true;
 
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
