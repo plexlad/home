@@ -127,9 +127,6 @@ in {
   home.file = homeFiles // templatedHomeFiles;
   xdg.configFile = configFiles;
 
-  # SSH
-  programs.ssh.enable = true;
-
   # Self update
   programs.home-manager.enable = true;
 
@@ -142,6 +139,7 @@ in {
     t = "tmux";
     v = "nvim";
     hms = "home-manager switch --flake";
+    nrs = "sudo nixos-rebuild switch --flake";
   };
 
   systemd.user.services.pywal16 = {
@@ -266,6 +264,7 @@ in {
     swaylock
     mpvpaper
     pywal16
+    imagemagick
     light
     wl-clipboard # Make clipboard work
     grim # screenshot
@@ -303,6 +302,7 @@ in {
     spot # Spotify music listening
     mpd # local music listening
     rmpc # local music listneing client
+    reaper
     # goose-cli # AI CLI
 
     # fonts
