@@ -3,6 +3,7 @@
   pkgs,
   username,
   hostname,
+  self,
   ...
 }: let
   # Username and hostname are entered as args
@@ -51,6 +52,13 @@ output DP-1 resolution 1920x1080 position 0,0'';
         to = "${dirs.config}/ghostty/config";
         options = {
           theme = "dark:everforest-dark,light:everforest-light";
+        };
+      }
+      {
+        from = ./src/waybar/style.css;
+        to = "${dirs.config}/waybar/style.css";
+        options = {
+          inherit username;
         };
       }
     ];
@@ -177,7 +185,7 @@ in {
       (cat ~/.cache/wal/sequences &)
       
       # zoxide for fancy cd
-      eval $(${pkgs.zoxide} init --cmd cd zsh)
+      eval "$(${pkgs.zoxide}/bin/zoxide init zsh)"
     '';
   };
 
@@ -272,6 +280,7 @@ in {
     grim # screenshot
     slurp # region selection
     bluetuith
+    libreoffice
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -294,16 +303,14 @@ in {
     R
     rstudio
     live-server # html
-
     # kubernetes development
     kubectl
     arkade
     k9s
 
     # fun
-    spot # Spotify music listening
     mpd # local music listening
-    rmpc # local music listneing client
+    rmpc # local music listening client
     reaper
     # goose-cli # AI CLI
 
@@ -315,6 +322,18 @@ in {
   home.sessionVariables = {
     EDITOR = "nvim";
     KUBECONFIG = "~/.kube/config";
+  };
+
+  home.pointerCursor = {
+    # Include configuration generation for things I may want
+    enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    dotIcons.enable = true;
+    gtk.enable = true;
+    hyprcursor.enable = true;
+    sway.enable = true;
+    x11.enable = true;
   };
 
   fonts.fontconfig.enable = true;
