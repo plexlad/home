@@ -255,6 +255,7 @@ in {
     zoxide
     eza
     fd
+    ghostty
 
     # window manager
     # Make sure to install sway on your distro!
