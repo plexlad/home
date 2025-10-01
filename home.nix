@@ -236,6 +236,7 @@ in {
 
   programs.git = {
     enable = true;
+    userEmail = "brock@deplex.us";
     userName = "plexlad";
   };
 
