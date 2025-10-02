@@ -14,11 +14,18 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, self, ... } @ inputs:
+  outputs = { nixpkgs, home-manager, ... } @ inputs:
     let
       system = {
         arch = "aarch64-linux";
         amd = "x86_64-linux";
+      };
+
+      homeConfigurations = {
+        system = system.arch;
+        username = "toastielad";
+        hostname = "armdeck";
+        configFile = ./home.nix;
       };
     in {
       homeConfigurations = {
@@ -35,10 +42,7 @@
             }
           ];
 
-          extraSpecialArgs = { inherit self; };
-
-          # Optionally use extraSpecialArgs
-          # to pass through arguments to home.nix
+          # Optionally use extraSpecialArgs to pass arguments to home.nix
         };
         "user@amddeck" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system.amd};
