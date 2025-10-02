@@ -14,7 +14,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... } @ inputs:
+  outputs = { nixpkgs, home-manager, self, ... } @ inputs:
     let
       system = {
         arch = "aarch64-linux";
@@ -34,6 +34,8 @@
               _module.args.hostname = "armdeck";
             }
           ];
+
+          extraSpecialArgs = { inherit self; };
 
           # Optionally use extraSpecialArgs
           # to pass through arguments to home.nix
