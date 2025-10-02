@@ -1,9 +1,7 @@
 {
-  config,
   pkgs,
   username,
   hostname,
-  self,
   ...
 }: let
   # Username and hostname are entered as args
@@ -185,7 +183,7 @@ in {
       (cat ~/.cache/wal/sequences &)
       
       # zoxide for fancy cd
-      eval "$(${pkgs.zoxide}/bin/zoxide init zsh)"
+      eval "$(${pkgs.zoxide}/bin/zoxide init --cmd cd zsh)"
     '';
   };
 
@@ -198,12 +196,12 @@ in {
     mouse = true;
     newSession = true;
     extraConfig = ''
-      bind-key r source-file ~/.tmux.conf
+bind-key r source-file ~/.tmux.conf
 
-      bind-key h select-panel -L
-      bind-key j select-panel -D
-      bind-key k select-panel -U
-      bind-key l select-panel -R
+bind-key -n C-h select-pane -L
+bind-key -n C-j select-pane -D
+bind-key -n C-k select-pane -U
+bind-key -n C-l select-pane -R
     '';
     plugins = [
       {
@@ -264,6 +262,7 @@ in {
     eza
     fd
     ghostty
+    impala
 
     # window manager
     # Make sure to install sway on your distro!
@@ -281,6 +280,9 @@ in {
     slurp # region selection
     bluetuith
     libreoffice
+    # current password manager and email
+    hydroxide
+    aerc
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -312,6 +314,8 @@ in {
     mpd # local music listening
     rmpc # local music listening client
     reaper
+    discordo
+    webcord
     # goose-cli # AI CLI
 
     # fonts
