@@ -31,11 +31,9 @@
       jack.enable = true;
     };
     libinput.enable = true;
-    xserver = {
-      enable = true;
-      displayManager.gdm.enable = true;
-      desktopManager.gnome.enable = true;
-    };
+    xserver.enable = true;
+    displayManager.ly.enable = true;
+    desktopManager.gnome.enable = true;
     gnome.gnome-keyring.enable = true;
   };
 
