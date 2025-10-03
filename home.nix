@@ -148,7 +148,7 @@ in {
     hms = "home-manager switch --flake";
     hmg = "home-manager switch --flake git:https://git.sr.ht/~toastielad/home#${username}@${hostname}";
     nrs = "sudo nixos-rebuild switch --flake";
-    nrg = "sudo nixos-rebuild switch --flake git:https://git.sr.ht/~toastielad/home#${hostname}"
+    nrg = "sudo nixos-rebuild switch --flake git:https://git.sr.ht/~toastielad/home#${hostname}";
   };
 
   # Shell configuration (don't forget to set shell to zsh!)
