@@ -32,7 +32,14 @@
     };
     libinput.enable = true;
     xserver.enable = true;
-    displayManager.ly.enable = true;
+    # Theme for ly
+    displayManager.ly = {
+      enable = true;
+      settings = {
+        bigclock = "en";
+      };
+    };
+
     desktopManager.gnome.enable = true;
     gnome.gnome-keyring.enable = true;
   };
@@ -59,12 +66,37 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
     curl
+    systemd
   ];
+
+  #fonts.packages = with pkgs; [];
 
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
   };
+
+  # nice looking boot menu
+  boot.plymouth = {
+    enable = true;
+    theme = "red_loader";
+    themePackages = with pkgs; [
+      (adi1090x-plymouth-themes.override {
+        selected_themes = [ "red_loader" ];
+      })
+    ];
+  };
+
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+    "boot.shell_on_fail"
+    "loglevel=3"
+    "systemd.show_status=auto"
+    "rd.udev.log_priority=3"
+  ];
+
+  boot.loader.timeout = 1;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
