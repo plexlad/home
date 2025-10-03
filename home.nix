@@ -80,6 +80,7 @@ output DP-1 resolution 1920x1080 position 0,0'';
       "ghostty/themes" = ./src/ghostty/themes;
       "waybar/config" = ./src/waybar/config;
       "wofi/config" = ./src/wofi/config;
+      "hypr" = ./src/hypr;
     };
   };
 
