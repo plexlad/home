@@ -50,14 +50,8 @@
     shell = pkgs.zsh;
   };
 
-  programs = {
-    zsh.enable = true;
-    firefox.enable = true;
-    sway = {
-      enable = true;
-      wrapperFeatures.gtk = true;
-    };
-  };
+  programs.zsh.enable = true;
+  programs.firefox.enable = true;
 
   security.polkit.enable = true;
 
@@ -68,6 +62,23 @@
     curl
     systemd
   ];
+  
+  # Added wayland tiling window managers
+  programs.sway = {
+   enable = true;
+   wrapperFeatures.gtk = true;
+  };
+  programs.hyprland = {
+   enable = true;
+   xwayland.enable = true;
+  };
+
+  environment.sessionVariables = {
+    WLR_NO_HARDWARE_CURSORS = "1";
+    NIXOS_OZONE_WL = "1";
+  };
+
+  hardware.opengl.enable = true;
 
   #fonts.packages = with pkgs; [];
 
