@@ -16,6 +16,7 @@
 
   outputs = { nixpkgs, home-manager, ... } @ inputs:
     let
+      source = "git+https://git.sr.ht/~toastielad/home";
       system = {
         arch = "aarch64-linux";
         amd = "x86_64-linux";
@@ -57,6 +58,8 @@
             }
           ];
 
+          extraSpecialArgs = { inherit source; };
+
           # Optionally use extraSpecialArgs
           # to pass through arguments to home.nix
         };
@@ -76,6 +79,8 @@
             nixpkgs.config.allowUnfree = true;
           }
         ];
+
+        extraSpecialArgs = { inherit source; };
       };
     };
 }

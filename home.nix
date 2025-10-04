@@ -2,6 +2,7 @@
   pkgs,
   username,
   hostname,
+  source,
   ...
 }: let
   # Username and hostname are entered as args
@@ -145,10 +146,12 @@ in {
     ll = "eza -alh";
     t = "tmux";
     v = "nvim";
+    # System building functionality
+    # Intent is to be able to test but also build self
     hms = "home-manager switch --flake";
-    hmg = "home-manager switch --flake git:https://git.sr.ht/~toastielad/home#${username}@${hostname}";
+    hmg = "home-manager switch --flake ${source}#${username}@${hostname}";
     nrs = "sudo nixos-rebuild switch --flake";
-    nrg = "sudo nixos-rebuild switch --flake git:https://git.sr.ht/~toastielad/home#${hostname}";
+    nrg = "sudo nixos-rebuild switch --flake ${source}#${hostname}";
   };
 
   # Shell configuration (don't forget to set shell to zsh!)

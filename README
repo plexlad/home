@@ -1,4 +1,0 @@
-Initially created for a Thinkpad x13s Gen 1, meant to make a pretty consistent
-terminal space. Currently includes neovim, tmux, and powerlevel10k.
-
-src/systemd is used for system services for different distros.
