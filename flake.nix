@@ -22,50 +22,71 @@
         amd = "x86_64-linux";
       };
 
-      homeConfigurations = {
-        system = system.arch;
-        username = "toastielad";
-        hostname = "armdeck";
-        configFile = ./home.nix;
-      };
-    in {
-      homeConfigurations = {
-        "toastielad@armdeck" = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs { system = system.arch; config.allowUnfree = true; };
+      homes = [
+        {
+          system = system.arch;
+          username = "toastielad";
+          hostname = "x13s";
+        }
+        {
+          system = system.amd;
+          username = "toastielad";
+          hostname = "amddeck";
+        }
+      ];
 
-          # Specify your home configuration modules here, for example,
-          # the path to your home.nix.
+      # Generate home configurations
+      generatedHomemanagerConfigs = builtins.listToAttrs (map (home: {
+        name = "${home.username}@${home.hostname}";
+        value = home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs { system = home.system; config.allowUnfree = true; };
           modules = [
+            # May need to change this later for individual configs
             ./home.nix
             {
-              _module.args.username = "toastielad";
-              _module.args.hostname = "armdeck";
+              _module.args.username = home.username;
+              _module.args.hostname = home.hostname;
             }
           ];
-
-          # Optionally use extraSpecialArgs to pass arguments to home.nix
-        };
-        "user@amddeck" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${system.amd};
-
-          # Specify your home configuration modules here, for example,
-          # the path to your home.nix.
-          modules = [ 
-            ./home.nix
-            {
-              _module.args.username = "user";
-              _module.args.hostname = "armdeck";
-            }
-          ];
-
           extraSpecialArgs = { inherit source; };
-
-          # Optionally use extraSpecialArgs
-          # to pass through arguments to home.nix
         };
-      };
+      }) homes);
+    in {
+      homeConfigurations = generatedHomemanagerConfigs; #{
+        #"toastielad@armdeck" = home-manager.lib.homeManagerConfiguration {
+        #  pkgs = import nixpkgs { system = system.arch; config.allowUnfree = true; };
 
-      nixosConfigurations.armdeck = inputs.nixpkgs.lib.nixosSystem {
+        #  modules = [
+        #    ./home.nix
+        #    {
+        #      _module.args.username = "toastielad";
+        #      _module.args.hostname = "armdeck";
+        #    }
+        #  ];
+
+        #  extraSpecialArgs = { inherit source; };
+        #};
+        #"user@amddeck" = home-manager.lib.homeManagerConfiguration {
+        #  pkgs = nixpkgs.legacyPackages.${system.amd};
+
+        #  # Specify your home configuration modules here, for example,
+        #  # the path to your home.nix.
+        #  modules = [ 
+        #    ./home.nix
+        #    {
+        #      _module.args.username = "user";
+        #      _module.args.hostname = "armdeck";
+        #    }
+        #  ];
+
+        #  extraSpecialArgs = { inherit source; };
+
+        #  # Optionally use extraSpecialArgs
+        #  # to pass through arguments to home.nix
+        #};
+        #};
+
+      nixosConfigurations.x13s = inputs.nixpkgs.lib.nixosSystem {
         system = system.arch;
         modules = [
           ./hosts/armdeck/configuration.nix
