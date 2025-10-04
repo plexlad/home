@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-hyprpaper &
+#hyprpaper &
 
 # Network Manager
-nm-applet --indicator &
+#nm-applet --indicator &
 
 # bar
 waybar &
