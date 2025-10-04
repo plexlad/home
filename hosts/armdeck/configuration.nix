@@ -21,7 +21,7 @@
 
   time.timeZone = "America/Denver";
 
-  # touchpad support
+  # stuff to get the computer working and looking nice
   services = {
     pipewire = {
       enable = true;
@@ -32,11 +32,13 @@
     };
     libinput.enable = true;
     xserver.enable = true;
-    # Theme for ly
-    displayManager.ly = {
+    greetd = {
       enable = true;
       settings = {
-        bigclock = "en";
+        default_session = {
+          command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd sway"; # or your WM
+          user = "greeter";
+        };
       };
     };
 
@@ -105,8 +107,7 @@
     "loglevel=3"
     "systemd.show_status=auto"
     "rd.udev.log_priority=3"
-    "fbcon=nodefer"
-    "video=1920x1080@60"
+    "console=tty1"
   ];
 
   boot.loader.timeout = 1;
