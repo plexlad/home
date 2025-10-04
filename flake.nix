@@ -46,45 +46,13 @@
             {
               _module.args.username = home.username;
               _module.args.hostname = home.hostname;
+              _module.args.source = source;
             }
           ];
-          extraSpecialArgs = { inherit source; };
         };
       }) homes);
     in {
-      homeConfigurations = generatedHomemanagerConfigs; #{
-        #"toastielad@armdeck" = home-manager.lib.homeManagerConfiguration {
-        #  pkgs = import nixpkgs { system = system.arch; config.allowUnfree = true; };
-
-        #  modules = [
-        #    ./home.nix
-        #    {
-        #      _module.args.username = "toastielad";
-        #      _module.args.hostname = "armdeck";
-        #    }
-        #  ];
-
-        #  extraSpecialArgs = { inherit source; };
-        #};
-        #"user@amddeck" = home-manager.lib.homeManagerConfiguration {
-        #  pkgs = nixpkgs.legacyPackages.${system.amd};
-
-        #  # Specify your home configuration modules here, for example,
-        #  # the path to your home.nix.
-        #  modules = [ 
-        #    ./home.nix
-        #    {
-        #      _module.args.username = "user";
-        #      _module.args.hostname = "armdeck";
-        #    }
-        #  ];
-
-        #  extraSpecialArgs = { inherit source; };
-
-        #  # Optionally use extraSpecialArgs
-        #  # to pass through arguments to home.nix
-        #};
-        #};
+      homeConfigurations = generatedHomemanagerConfigs;
 
       nixosConfigurations.x13s = inputs.nixpkgs.lib.nixosSystem {
         system = system.arch;
@@ -99,9 +67,10 @@
             networking.modemmanager.fccUnlockScripts = [];
             nixpkgs.config.allowUnfree = true;
           }
+          {
+            _module.args = { inherit source; };
+          }
         ];
-
-        extraSpecialArgs = { inherit source; };
       };
     };
 }
