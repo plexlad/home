@@ -105,6 +105,8 @@
     "loglevel=3"
     "systemd.show_status=auto"
     "rd.udev.log_priority=3"
+    "fbcon=nodefer"
+    "video=1920x1080@60"
   ];
 
   boot.loader.timeout = 1;
