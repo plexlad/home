@@ -36,7 +36,7 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd sway"; # or your WM
+          command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd hyprland"; # or your WM
           user = "greeter";
         };
       };
