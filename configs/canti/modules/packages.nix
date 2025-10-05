@@ -28,6 +28,7 @@
     waybar
     swaylock
     mpvpaper
+    swaybg
     # hyprland
     hyprpaper
     hyprlock

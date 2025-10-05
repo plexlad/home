@@ -4,8 +4,8 @@ cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor
 
-background-opacity = 0.8
-background-blur = 20
+#background-opacity = 0.8
+#background-blur = 20
 window-decoration = auto
 
 window-padding-x = 12
