@@ -111,7 +111,7 @@
 
   boot.loader.timeout = 1;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
 
   system.stateVersion = "25.05"; # Did you read the comment?
 }

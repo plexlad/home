@@ -27,11 +27,13 @@
           system = system.arch;
           username = "toastielad";
           hostname = "x13s";
+          config = "canti";
         }
         {
           system = system.amd;
           username = "toastielad";
           hostname = "amddeck";
+          config = "canti";
         }
       ];
 
@@ -41,8 +43,7 @@
         value = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs { system = home.system; config.allowUnfree = true; };
           modules = [
-            # May need to change this later for individual configs
-            ./home.nix
+            ./configs/${home.config}/home.nix
             {
               _module.args.username = home.username;
               _module.args.hostname = home.hostname;
@@ -57,7 +58,7 @@
       nixosConfigurations.x13s = inputs.nixpkgs.lib.nixosSystem {
         system = system.arch;
         modules = [
-          ./hosts/armdeck/configuration.nix
+          ./hosts/x13s/configuration.nix
           inputs.nixos-x13s.nixosModules.default
           {
             nixos-x13s = {
