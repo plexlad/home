@@ -1,0 +1,83 @@
+{
+  pkgs,
+  ...
+}: {
+  home.packages = with pkgs; [
+    # system tools
+    neovim # code/text editor
+    tmux # terminal multiplexer
+    ripgrep # grep replacement
+    git
+    bash 
+    lazygit # git tui
+    keepassxc # password manager
+    tailscale # vpn with local machine support
+    fzf # fuzzy finder
+    zoxide # btter cd
+    eza # ls replacement
+    fd # better find
+    ghostty # default terminal
+    impala # wifi tui
+    bat # better cat
+    wl-clipboard # Make clipboard work
+
+    # window manager
+    # make sure to install the one of your choice on your system!
+    # sway 
+    wofi
+    waybar
+    swaylock
+    mpvpaper
+    # hyprland
+    hyprpaper
+    hyprlock
+
+    # utility
+    hydroxide # protonmail email server
+    aerc # terminal email client
+    pywal16 # colorscheme generation
+    imagemagick # colorscheme backend
+    grim # screenshot
+    slurp # region selection
+    bluetuith # bluetooth manager
+    libreoffice # office suite
+    mpd # local music listening
+    rmpc # local music listening client
+
+    # for coding purposes
+    tree-sitter # Used with neovim grammars
+    gcc
+    go
+    gopls
+    lua
+    stylua
+    lua-language-server
+    luajitPackages.luarocks
+    nodejs
+    zulu
+    ruby
+    nil
+    alejandra
+    rustup
+    trunk
+    zig
+    gh
+    R
+    rstudio
+    live-server # html
+    # kubernetes development
+    kubectl
+    arkade
+    k9s
+
+    # other
+    reaper
+    discordo
+    webcord
+    #goose-cli # AI CLI
+
+    # fonts
+    maple-mono.variable
+    nerd-fonts.jetbrains-mono
+  ];
+}

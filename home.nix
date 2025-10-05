@@ -5,8 +5,6 @@
   source,
   ...
 }: let
-  # Username and hostname are entered as args
-
   # Adds configuration options based on the host
   # Needs options per edited files
   hostOptions = {
@@ -16,8 +14,8 @@
         from = ./src/sway/config;
         to = "${dirs.config}/sway/config";
         options = {
-          swayOutput = ''output eDP-1 resolution 1920x1080 position 1920,0
-output DP-1 resolution 1920x1080 position 0,0'';
+          swayOutput = ''            output eDP-1 resolution 1920x1080 position 1920,0
+            output DP-1 resolution 1920x1080 position 0,0'';
           lightCmd = "${pkgs.light}/bin/light";
         };
       }
@@ -123,10 +121,11 @@ output DP-1 resolution 1920x1080 position 0,0'';
   homeFiles = pkgs.lib.mapAttrs toSource filesToMap.home;
   configFiles = pkgs.lib.mapAttrs toSource filesToMap.config;
 in {
-  # You should not change this value, even if you update Home Manager. If you do
-  # want to update the value, then make sure to first check the Home Manager
-  # release notes.
-  home.stateVersion = "24.11"; # Please read the comment before changing.
+  imports = [
+    ./packages.nix
+  ];
+
+  home.stateVersion = "24.11";
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -146,6 +145,7 @@ in {
     ll = "eza -alh";
     t = "tmux";
     v = "nvim";
+    cat = "bat";
     # System building functionality
     # Intent is to be able to test but also build self
     hms = "home-manager switch --flake";
@@ -171,7 +171,7 @@ in {
 
       # restart pywal colors
       (cat ~/.cache/wal/sequences &)
-      
+
       # zoxide for fancy cd
       eval "$(${pkgs.zoxide}/bin/zoxide init --cmd cd zsh)"
     '';
@@ -186,12 +186,12 @@ in {
     mouse = true;
     newSession = true;
     extraConfig = ''
-bind-key r source-file ~/.tmux.conf
+      bind-key r source-file ~/.tmux.conf
 
-bind-key -n C-h select-pane -L
-bind-key -n C-j select-pane -D
-bind-key -n C-k select-pane -U
-bind-key -n C-l select-pane -R
+      bind-key -n C-h select-pane -L
+      bind-key -n C-j select-pane -D
+      bind-key -n C-k select-pane -U
+      bind-key -n C-l select-pane -R
     '';
     plugins = [
       {
@@ -237,82 +237,6 @@ bind-key -n C-l select-pane -R
   };
 
   # Tools
-  home.packages = with pkgs; [
-    # system tools
-    neovim
-    tmux
-    ripgrep
-    git
-    bash
-    lazygit
-    keepassxc
-    tailscale
-    fzf
-    zoxide
-    eza
-    fd
-    ghostty
-    impala
-
-    # window manager
-    # Make sure to install sway on your distro!
-    sway
-    ly
-    wofi
-    waybar
-    swaylock
-    mpvpaper
-    pywal16
-    imagemagick
-    light
-    wl-clipboard # Make clipboard work
-    grim # screenshot
-    slurp # region selection
-    bluetuith
-    libreoffice
-    # current password manager and email
-    hydroxide
-    aerc
-
-    # for coding purposes
-    tree-sitter # Used with neovim grammars
-    gcc
-    go
-    gopls
-    lua
-    stylua
-    lua-language-server
-    luajitPackages.luarocks
-    nodejs
-    zulu
-    ruby
-    nil
-    alejandra
-    rustup
-    trunk
-    zig
-    gh
-    R
-    rstudio
-    live-server # html
-    # kubernetes development
-    kubectl
-    arkade
-    k9s
-
-    # fun
-    mpd # local music listening
-    rmpc # local music listening client
-    reaper
-    discordo
-    webcord
-    # goose-cli # AI CLI
-
-    # fonts
-    maple-mono.variable
-    nerd-fonts.jetbrains-mono
-  ];
-
   home.sessionVariables = {
     EDITOR = "nvim";
     KUBECONFIG = "~/.kube/config";
@@ -337,8 +261,8 @@ bind-key -n C-l select-pane -R
     hydroxide = {
       Unit = {
         Description = "Hydroxide Mail Sync Service";
-        After = [ "network-online.target" ];
-        Wants = [ "network-online.target" ];
+        After = ["network-online.target"];
+        Wants = ["network-online.target"];
       };
       Service = {
         ExecStart = "${pkgs.hydroxide}/bin/hydroxide serve";
@@ -346,14 +270,14 @@ bind-key -n C-l select-pane -R
         RestartSec = 10;
       };
       Install = {
-        WantedBy = [ "default.target" ];
+        WantedBy = ["default.target"];
       };
     };
     pywal16 = {
       Unit = {
         Description = "Restore pywal16 colorscheme on login";
-        After = [ "graphical-session.target" ];
-        Wants = [ "graphical-session.target" ];
+        After = ["graphical-session.target"];
+        Wants = ["graphical-session.target"];
       };
       Service = {
         Type = "oneshot";
@@ -361,7 +285,7 @@ bind-key -n C-l select-pane -R
         RemainAfterExit = true;
       };
       Install = {
-        WantedBy = [ "default.target" ];
+        WantedBy = ["default.target"];
       };
     };
   };
