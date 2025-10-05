@@ -37,6 +37,7 @@
     hydroxide # protonmail email server
     aerc # terminal email client
     pywal16 # colorscheme generation
+    pywalfox-native # firefox colorscheme
     imagemagick # colorscheme backend
     grim # screenshot
     slurp # region selection
