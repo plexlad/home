@@ -43,6 +43,7 @@
     libreoffice # office suite
     mpd # local music listening
     rmpc # local music listening client
+    zathura # pdf viewer
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
