@@ -122,7 +122,7 @@
   configFiles = pkgs.lib.mapAttrs toSource filesToMap.config;
 in {
   imports = [
-    ./packages.nix
+    ./modules/packages.nix
   ];
 
   home.stateVersion = "24.11";
