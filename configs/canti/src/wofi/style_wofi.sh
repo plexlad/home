@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # ~/.local/bin/update-wofi-colors.sh
 
 # Get colors from current wal scheme
