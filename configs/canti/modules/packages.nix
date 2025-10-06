@@ -47,6 +47,7 @@
     rmpc # local music listening client
     zathura # pdf viewer
     ranger # file manager
+    hyprpicker # color picker
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
