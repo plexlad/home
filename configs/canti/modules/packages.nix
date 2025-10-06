@@ -84,5 +84,12 @@
     # fonts
     maple-mono.variable
     nerd-fonts.jetbrains-mono
+
+    # custom wallpaper changer script
+    (python3.withPackages (ps: with ps; [
+      pillow
+      tkinter
+    ]))
+    libnotify
   ];
 }

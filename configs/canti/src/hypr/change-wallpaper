@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+import subprocess
+import sys
+import json
+from pathlib import Path
+import tkinter as tk
+from tkinter import ttk
+from PIL import Image, ImageTk, ImageDraw
+
+# Default wallpaper directory (can be overridden by argument)
+DEFAULT_WALLPAPER_DIR = Path.home() / "Pictures" / "Wallpapers"
+SUPPORTED_FORMATS = ('.jpg', '.jpeg', '.png', '.webp', '.bmp')
+THUMBNAIL_SIZE = (220, 220)
+CORNER_RADIUS = 12
+
+# Pywal colors cache
+COLORS_FILE = Path.home() / ".cache" / "wal" / "colors.json"
+
+def add_rounded_corners(img, radius):
+    """Add rounded corners to an image."""
+    # Create a mask with rounded corners
+    mask = Image.new('L', img.size, 0)
+    draw = ImageDraw.Draw(mask)
+    draw.rounded_rectangle([(0, 0), img.size], radius=radius, fill=255)
+    
+    # Apply the mask
+    output = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    output.paste(img, (0, 0))
+    output.putalpha(mask)
+    return output
+
+class WallpaperSelector:
+    def __init__(self, root, wallpaper_dir):
+        self.root = root
+        self.wallpaper_dir = wallpaper_dir
+        self.colors = self.load_pywal_colors()
+        
+        self.root.title("Wallpaper Selector")
+        self.root.geometry("1000x750")
+        self.root.configure(bg=self.colors['background'])
+        
+        # Get wallpapers
+        self.wallpapers = self.get_wallpapers()
+        
+        if not self.wallpapers:
+            self.show_error(f"No wallpapers found in {self.wallpaper_dir}")
+            return
+        
+        # Selection tracking
+        self.selected_index = 0
+        self.columns = 3
+        self.canvas_items = []  # Store canvas items for each wallpaper
+        
+        # Create UI
+        self.create_widgets()
+        
+        # Keyboard bindings
+        self.root.bind('<Escape>', lambda e: self.root.quit())
+        self.root.bind('q', lambda e: self.root.quit())
+        self.root.bind('h', lambda e: self.move_selection(-1))
+        self.root.bind('l', lambda e: self.move_selection(1))
+        self.root.bind('k', lambda e: self.move_selection(-self.columns))
+        self.root.bind('j', lambda e: self.move_selection(self.columns))
+        self.root.bind('<Left>', lambda e: self.move_selection(-1))
+        self.root.bind('<Right>', lambda e: self.move_selection(1))
+        self.root.bind('<Up>', lambda e: self.move_selection(-self.columns))
+        self.root.bind('<Down>', lambda e: self.move_selection(self.columns))
+        self.root.bind('<Return>', lambda e: self.apply_wallpaper(self.wallpapers[self.selected_index]))
+        self.root.bind('<space>', lambda e: self.apply_wallpaper(self.wallpapers[self.selected_index]))
+        
+        # Initial selection
+        self.update_selection()
+        
+    def load_pywal_colors(self):
+        """Load colors from pywal cache."""
+        default_colors = {
+            'background': '#1e1e1e',
+            'color1': '#ff6b6b',
+        }
+        
+        try:
+            if COLORS_FILE.exists():
+                with open(COLORS_FILE, 'r') as f:
+                    data = json.load(f)
+                    return {
+                        'background': data['special']['background'],
+                        'color1': data['colors']['color1'],
+                    }
+        except Exception as e:
+            print(f"Could not load pywal colors: {e}")
+        
+        return default_colors
+        
+    def get_wallpapers(self):
+        """Get list of wallpapers."""
+        if not self.wallpaper_dir.exists():
+            self.wallpaper_dir.mkdir(parents=True, exist_ok=True)
+            return []
+        
+        wallpapers = [
+            f for f in self.wallpaper_dir.iterdir()
+            if f.is_file() and f.suffix.lower() in SUPPORTED_FORMATS
+        ]
+        
+        return sorted(wallpapers)
+    
+    def hex_to_rgb(self, hex_color):
+        """Convert hex color to RGB tuple."""
+        hex_color = hex_color.lstrip('#')
+        return tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))
+    
+    def lighten_color(self, hex_color, factor=0.2):
+        """Lighten a hex color by a factor."""
+        rgb = self.hex_to_rgb(hex_color)
+        lighter = tuple(min(255, int(c + (255 - c) * factor)) for c in rgb)
+        return f"#{lighter[0]:02x}{lighter[1]:02x}{lighter[2]:02x}"
+    
+    def show_error(self, message):
+        """Show error message."""
+        error_label = tk.Label(self.root, text=message, 
+                              font=("Sans", 12), fg=self.colors['color1'],
+                              bg=self.colors['background'], pady=50)
+        error_label.pack(expand=True)
+        
+        close_btn = tk.Button(self.root, text="Close", 
+                             command=self.root.quit,
+                             font=("Sans", 10, "bold"), 
+                             bg=self.colors['color1'], 
+                             fg=self.colors['background'],
+                             relief=tk.FLAT, padx=20, pady=10,
+                             cursor="hand2",
+                             activebackground=self.lighten_color(self.colors['color1']))
+        close_btn.pack()
+    
+    def move_selection(self, delta):
+        """Move selection by delta."""
+        new_index = self.selected_index + delta
+        
+        # Clamp to valid range
+        if 0 <= new_index < len(self.wallpapers):
+            self.selected_index = new_index
+            self.update_selection()
+            self.scroll_to_selection()
+    
+    def scroll_to_selection(self):
+        """Scroll canvas to show selected item."""
+        if not self.canvas_items or self.selected_index >= len(self.canvas_items):
+            return
+        
+        item = self.canvas_items[self.selected_index]
+        canvas = item['canvas']
+        parent_canvas = self.main_canvas
+        
+        # Get the position of the selected canvas widget
+        canvas_y = canvas.winfo_y()
+        canvas_height = canvas.winfo_height()
+        
+        # Get viewport info
+        view_start, view_end = parent_canvas.yview()
+        viewport_height = parent_canvas.winfo_height()
+        scrollregion_height = parent_canvas.bbox("all")[3]
+        
+        visible_start = view_start * scrollregion_height
+        visible_end = view_end * scrollregion_height
+        
+        # Scroll if needed
+        if canvas_y < visible_start:
+            parent_canvas.yview_moveto(canvas_y / scrollregion_height)
+        elif canvas_y + canvas_height > visible_end:
+            parent_canvas.yview_moveto((canvas_y + canvas_height - viewport_height) / scrollregion_height)
+    
+    def update_selection(self):
+        """Update visual selection."""
+        
+        for idx, item in enumerate(self.canvas_items):
+            canvas = item['canvas']
+            bg_rect = item['bg_rect']
+            text_id = item['text_id']
+            
+            if idx == self.selected_index:
+                # Selected state - show border around image
+                canvas.itemconfig(bg_rect, outline=self.colors['color1'], width=4)
+                canvas.itemconfig(text_id, fill=self.colors['color1'])
+            else:
+                # Normal state - hide border
+                canvas.itemconfig(bg_rect, outline="", width=0)
+                canvas.itemconfig(text_id, fill=self.colors['color1'])
+    
+    def create_widgets(self):
+        """Create the UI elements."""
+        lighter_bg = self.lighten_color(self.colors['background'], 0.1)
+        
+        # Header frame
+        header = tk.Frame(self.root, bg=self.colors['background'], height=70)
+        header.pack(fill=tk.X, side=tk.TOP)
+        header.pack_propagate(False)
+        
+        # Title
+        title = tk.Label(header, text="Select a Wallpaper", 
+                        font=("Sans", 20, "bold"), 
+                        fg=self.colors['color1'], 
+                        bg=self.colors['background'])
+        title.pack(side=tk.LEFT, padx=30, pady=20)
+        
+        # Wallpaper count badge
+        count_frame = tk.Frame(header, bg=self.colors['color1'], 
+                              highlightthickness=0)
+        count_frame.pack(side=tk.LEFT, padx=10)
+        
+        count_label = tk.Label(count_frame, 
+                              text=f"{len(self.wallpapers)}",
+                              font=("Sans", 11, "bold"), 
+                              fg=self.colors['background'],
+                              bg=self.colors['color1'],
+                              padx=12, pady=4)
+        count_label.pack()
+        
+
+        
+        # Main content frame
+        main_frame = tk.Frame(self.root, bg=self.colors['background'])
+        main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=(0, 20))
+        
+        # Create canvas with scrollbar
+        self.main_canvas = tk.Canvas(main_frame, bg=self.colors['background'], 
+                          highlightthickness=0)
+        
+        # Custom scrollbar frame (non-clickable)
+        scrollbar_frame = tk.Frame(main_frame, bg=self.colors['background'], 
+                                  width=8)
+        scrollbar_canvas = tk.Canvas(scrollbar_frame, bg=lighter_bg, 
+                                    width=8, highlightthickness=0)
+        scrollbar_canvas.pack(fill=tk.BOTH, expand=True)
+        
+        # Scrollbar thumb
+        thumb = scrollbar_canvas.create_rectangle(0, 0, 8, 100, 
+                                                 fill=self.colors['color1'],
+                                                 outline="")
+        
+        scrollable_frame = tk.Frame(self.main_canvas, bg=self.colors['background'])
+        
+        def update_scrollregion(e):
+            self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
+            update_thumb()
+        
+        scrollable_frame.bind("<Configure>", update_scrollregion)
+        
+        self.main_canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
+        
+        # Custom scrollbar logic (display only, not clickable)
+        def update_thumb(*args):
+            # Get the visible fraction
+            if self.main_canvas.yview() == (0.0, 1.0):
+                scrollbar_canvas.itemconfig(thumb, state='hidden')
+                return
+            
+            scrollbar_canvas.itemconfig(thumb, state='normal')
+            view_start, view_end = self.main_canvas.yview()
+            canvas_height = scrollbar_canvas.winfo_height()
+            
+            thumb_height = max(30, int(canvas_height * (view_end - view_start)))
+            thumb_y = int(canvas_height * view_start)
+            
+            scrollbar_canvas.coords(thumb, 0, thumb_y, 8, thumb_y + thumb_height)
+        
+        self.main_canvas.configure(yscrollcommand=lambda *args: (update_thumb(), None))
+        
+        # Mouse wheel scrolling
+        def on_mousewheel(event):
+            self.main_canvas.yview_scroll(int(-1*(event.delta/120)), "units")
+        self.main_canvas.bind_all("<MouseWheel>", on_mousewheel)
+        self.main_canvas.bind_all("<Button-4>", lambda e: self.main_canvas.yview_scroll(-1, "units"))
+        self.main_canvas.bind_all("<Button-5>", lambda e: self.main_canvas.yview_scroll(1, "units"))
+        
+        # Grid of wallpapers
+        for idx, wp_path in enumerate(self.wallpapers):
+            row = idx // self.columns
+            col = idx % self.columns
+            
+            # Container frame
+            container = tk.Frame(scrollable_frame, bg=self.colors['background'])
+            container.grid(row=row, column=col, padx=15, pady=15)
+            
+            # Load and create thumbnail with rounded corners
+            try:
+                img = Image.open(wp_path)
+                img.thumbnail(THUMBNAIL_SIZE, Image.Resampling.LANCZOS)
+                
+                # Add rounded corners to thumbnail
+                img_rounded = add_rounded_corners(img, CORNER_RADIUS)
+                photo = ImageTk.PhotoImage(img_rounded)
+                
+                # Create canvas for the image with rounded background
+                img_canvas = tk.Canvas(container, 
+                                      width=THUMBNAIL_SIZE[0] + 16,
+                                      height=THUMBNAIL_SIZE[1] + 46,
+                                      bg=self.colors['background'],
+                                      highlightthickness=0,
+                                      cursor="hand2")
+                img_canvas.pack()
+                
+                # Image FIRST (centered with padding for border)
+                img_id = img_canvas.create_image(THUMBNAIL_SIZE[0]//2 + 8, 
+                                                 THUMBNAIL_SIZE[1]//2 + 8,
+                                                 image=photo)
+                img_canvas.image = photo  # Keep reference
+                
+                # Border rectangle AFTER image (so it doesn't cover the image)
+                # Border goes AROUND the image
+                bg_rect = img_canvas.create_rounded_rectangle(
+                    4, 4, 
+                    THUMBNAIL_SIZE[0] + 12, THUMBNAIL_SIZE[1] + 12,
+                    radius=CORNER_RADIUS + 4,
+                    fill="",
+                    outline="",
+                    width=4)
+                
+                # Filename label
+                name = wp_path.stem
+                if len(name) > 25:
+                    name = name[:22] + "..."
+                
+                text_id = img_canvas.create_text(THUMBNAIL_SIZE[0]//2 + 8,
+                                                THUMBNAIL_SIZE[1] + 26,
+                                                text=name,
+                                                font=("Sans", 10),
+                                                fill=self.colors['color1'])
+                
+                # Store canvas items for selection updates
+                self.canvas_items.append({
+                    'canvas': img_canvas,
+                    'bg_rect': bg_rect,
+                    'text_id': text_id,
+                    'index': idx
+                })
+                
+                # Click handler
+                def on_click(e, index=idx):
+                    self.selected_index = index
+                    self.update_selection()
+                    self.apply_wallpaper(self.wallpapers[index])
+                
+                img_canvas.bind("<Button-1>", on_click)
+                    
+            except Exception as e:
+                print(f"Error loading {wp_path}: {e}")
+                continue
+        
+        self.main_canvas.pack(side="left", fill="both", expand=True)
+        scrollbar_frame.pack(side="right", fill="y", padx=(8, 0))
+        
+        # Update thumb initially
+        self.root.after(100, update_thumb)
+        
+        # Status bar
+        status_frame = tk.Frame(self.root, bg=self.colors['background'], height=50)
+        status_frame.pack(fill=tk.X, side=tk.BOTTOM, padx=20, pady=(0, 10))
+        status_frame.pack_propagate(False)
+        
+        self.status = tk.Label(status_frame, text="", 
+                              font=("Sans", 11), 
+                              fg=self.colors['color1'], 
+                              bg=self.colors['background'],
+                              anchor="w")
+        self.status.pack(side=tk.LEFT, fill=tk.X, expand=True)
+    
+    def apply_wallpaper(self, wallpaper_path):
+        """Apply the selected wallpaper."""
+        self.status.config(text=f"Applying {wallpaper_path.name}...")
+        self.root.update()
+        
+        try:
+            # Apply pywal16
+            result = subprocess.run(["wal", "-i", str(wallpaper_path)], 
+                                  capture_output=True, text=True)
+            
+            if result.returncode != 0:
+                raise Exception(f"pywal16 failed: {result.stderr}")
+            
+            # Set in Hyprland (using hyprpaper)
+            subprocess.run(["hyprctl", "hyprpaper", "preload", 
+                          str(wallpaper_path)], 
+                          capture_output=True, check=False)
+            subprocess.run(["hyprctl", "hyprpaper", "wallpaper", 
+                          f",{wallpaper_path}"], 
+                          capture_output=True, check=False)
+            
+            # Alternative: use swww if available
+            subprocess.run(["swww", "img", str(wallpaper_path),
+                          "--transition-type", "fade"],
+                          capture_output=True, check=False)
+            
+            # Send notification
+            subprocess.run(["notify-send", 
+                          "-a", "Wallpaper Selector",
+                          "Wallpaper Applied", 
+                          wallpaper_path.name], 
+                          capture_output=True, check=False)
+            
+            self.status.config(text=f"✓ Applied: {wallpaper_path.name}")
+            
+            # Close after 1.5 seconds
+            self.root.after(1500, self.root.quit)
+            
+        except FileNotFoundError:
+            self.status.config(text="✗ Error: 'wal' command not found. Is pywal16 installed?")
+        except Exception as e:
+            self.status.config(text=f"✗ Error: {str(e)}")
+
+# Add rounded rectangle method to Canvas
+def create_rounded_rectangle(self, x1, y1, x2, y2, radius=25, **kwargs):
+    points = [
+        x1+radius, y1,
+        x1+radius, y1,
+        x2-radius, y1,
+        x2-radius, y1,
+        x2, y1,
+        x2, y1+radius,
+        x2, y1+radius,
+        x2, y2-radius,
+        x2, y2-radius,
+        x2, y2,
+        x2-radius, y2,
+        x2-radius, y2,
+        x1+radius, y2,
+        x1+radius, y2,
+        x1, y2,
+        x1, y2-radius,
+        x1, y2-radius,
+        x1, y1+radius,
+        x1, y1+radius,
+        x1, y1
+    ]
+    return self.create_polygon(points, smooth=True, **kwargs)
+
+tk.Canvas.create_rounded_rectangle = create_rounded_rectangle
+
+def main():
+    # Parse command line arguments
+    if len(sys.argv) > 1:
+        wallpaper_dir = Path(sys.argv[1]).expanduser().resolve()
+    else:
+        wallpaper_dir = DEFAULT_WALLPAPER_DIR
+    
+    # Verify directory exists
+    if not wallpaper_dir.exists():
+        print(f"Error: Directory does not exist: {wallpaper_dir}")
+        print(f"Usage: {sys.argv[0]} [wallpaper_directory]")
+        sys.exit(1)
+    
+    root = tk.Tk()
+    app = WallpaperSelector(root, wallpaper_dir)
+    root.mainloop()
+
+if __name__ == "__main__":
+    main()
