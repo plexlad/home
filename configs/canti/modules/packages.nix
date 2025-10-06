@@ -20,6 +20,7 @@
     impala # wifi tui
     bat # better cat
     wl-clipboard # Make clipboard work
+    swww
 
     # window manager
     # make sure to install the one of your choice on your system!
@@ -28,10 +29,9 @@
     waybar
     swaylock
     mpvpaper
-    swaybg
     # hyprland
-    hyprpaper
     hyprlock
+    hypridle
 
     # utility
     hydroxide # protonmail email server
@@ -46,6 +46,7 @@
     mpd # local music listening
     rmpc # local music listening client
     zathura # pdf viewer
+    ranger # file manager
 
     # for coding purposes
     tree-sitter # Used with neovim grammars

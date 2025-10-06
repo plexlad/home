@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-#hyprpaper &
-
-# Network Manager
-#nm-applet --indicator &
-
-# bar
+swww-daemon &
+swww img $(cat ~/.cache/wal/wal) &
+pywalfox start &
+pywalfox update &
 waybar &
