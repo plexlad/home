@@ -387,7 +387,7 @@ class WallpaperSelector:
             
             # Alternative: use swww if available
             subprocess.run(["swww", "img", str(wallpaper_path),
-                          "--transition-type", "fade"],
+                          "--t", "wipe"],
                           capture_output=True, check=False)
             
             # Send notification

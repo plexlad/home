@@ -79,7 +79,7 @@
       "rmpc" = ./src/rmpc;
       "ghostty/themes" = ./src/ghostty/themes;
       "waybar/config" = ./src/waybar/config;
-      "wofi/config" = ./src/wofi/config;
+      "wofi" = ./src/wofi;
       "hypr" = ./src/hypr;
     };
   };
@@ -135,6 +135,7 @@ in {
   home.homeDirectory = dirs.home;
   home.file = homeFiles // templatedHomeFiles;
   xdg.configFile = configFiles;
+  xdg.configHome = dirs.config;
 
   # Self update
   programs.home-manager.enable = true;

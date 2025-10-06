@@ -22,6 +22,11 @@
         amd = "x86_64-linux";
       };
 
+      # configure your users
+      # system = system type that you are using
+      # username = the name of your user and home directory
+      # hostname = computer configuration to use
+      # config = name of the configuration kept in config
       homes = [
         {
           system = system.arch;
@@ -32,7 +37,7 @@
         {
           system = system.amd;
           username = "toastielad";
-          hostname = "amddeck";
+          hostname = "wsl";
           config = "canti";
         }
       ];
