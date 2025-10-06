@@ -9,6 +9,8 @@ pywal16 is used for color theming across relevant apps.
 
 zsh is primary shell.
 
+each configuration has a name. the only available one for the moment is canti.
+
 ## current list of integrations (updated 10/3/2025)
 
 - ghostty
@@ -18,8 +20,10 @@ zsh is primary shell.
 - rusty music player client (rmpc) (for mpd)
 - custom scripts (test scripts for normal use)
 - waybar
+    - config currently from [here](https://github.com/elifouts/Dotfiles) with adjustments
 - wofi
 - zsh
+- swww
 
 ## current list of window managers
 
@@ -27,5 +31,6 @@ zsh is primary shell.
     - display manager: ly
     - sway
     - hyprland
+        - vibecoded wallpaper script (need to make one that doesn't suck ass)
     - gnome (though not really any config)
     - zsh
