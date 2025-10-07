@@ -35,7 +35,7 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd hyprland"; # or your WM
+          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd hyprland"; # or your WM
           user = "greeter";
         };
       };
@@ -79,7 +79,7 @@
     NIXOS_OZONE_WL = "1";
   };
 
-  hardware.opengl.enable = true;
+  hardware.graphics.enable = true;
 
   #fonts.packages = with pkgs; [];
 

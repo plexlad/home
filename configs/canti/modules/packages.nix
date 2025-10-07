@@ -48,6 +48,7 @@
     zathura # pdf viewer
     ranger # file manager
     hyprpicker # color picker
+    vscodium # for class work
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -79,7 +80,7 @@
     reaper
     discordo
     webcord
-    #goose-cli # AI CLI
+    fastfetch
 
     # fonts
     maple-mono.variable
