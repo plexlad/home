@@ -49,6 +49,7 @@
     ranger # file manager
     hyprpicker # color picker
     vscodium # for class work
+    pavucontrol # volume control
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
