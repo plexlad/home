@@ -60,18 +60,21 @@
             ];
             config.allowUnfree = true;
           };
-          modules = [
-            ./configs/${home.config}/home.nix
-            {
-              _module.args.username = home.username;
-              _module.args.hostname = home.hostname;
-              _module.args.source = source;
-              _module.args.inputs = inputs;
-            }
-          ];
+          modules =
+            [
+              ./configs/${home.config}/home.nix
+              {
+                _module.args.username = home.username;
+                _module.args.hostname = home.hostname;
+                _module.args.source = source;
+                _module.args.inputs = inputs;
+              }
+            ] ++ (utils.validFiles ./configs/${home.config}/modules);
         };
       })
       homes);
+
+    utils = import ./utils.nix {lib = nixpkgs.lib;};
   in {
     homeConfigurations = generatedHomemanagerConfigs;
 

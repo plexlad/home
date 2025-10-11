@@ -10,7 +10,7 @@
   # Needs options per edited files
   hostOptions = {
     # Thinkpad x13s
-    armdeck = [
+    x13s = [
       {
         from = ./src/sway/config;
         to = "${dirs.config}/sway/config";
@@ -121,11 +121,9 @@
   # Fancy scripting magic
   homeFiles = pkgs.lib.mapAttrs toSource filesToMap.home;
   configFiles = pkgs.lib.mapAttrs toSource filesToMap.config;
-
-  utils = (import ../../utils.nix { inherit lib; });
 in {
   # configuration starts here
-  imports = utils.validFiles ./modules ++ [];
+  imports = [];
 
   home.stateVersion = "24.11";
 
