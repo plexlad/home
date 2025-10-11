@@ -143,6 +143,12 @@ in {
         };
       };
       Preferences = {
+        "sidebar.revamp" = true;
+        "sidebar.verticalTabs" = true;
+        "browser.tabs.tabmanager.enabled" = false;
+        "sidebar.position_start" = true; # position to right
+
+        # added permissions for 
         "extensions.autoDisableScopes" = 0;
         "extensions.enabledScopes" = 15; # could be security risk with extensions
 
