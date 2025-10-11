@@ -1,14 +1,11 @@
-{
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   home.packages = with pkgs; [
     # system tools
     neovim # code/text editor
     tmux # terminal multiplexer
     ripgrep # grep replacement
     git
-    bash 
+    bash
     lazygit # git tui
     keepassxc # password manager
     tailscale # vpn with local machine support
@@ -24,7 +21,7 @@
 
     # window manager
     # make sure to install the one of your choice on your system!
-    # sway 
+    # sway
     wofi
     waybar
     swaylock
@@ -44,12 +41,14 @@
     bluetuith # bluetooth manager
     libreoffice # office suite
     mpd # local music listening
+    mpc # local music control
     rmpc # local music listening client
     zathura # pdf viewer
     ranger # file manager
     hyprpicker # color picker
     vscodium # for class work
     pavucontrol # volume control
+    protonvpn-cli # vpn
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -88,10 +87,11 @@
     nerd-fonts.jetbrains-mono
 
     # custom wallpaper changer script
-    (python3.withPackages (ps: with ps; [
-      pillow
-      tkinter
-    ]))
+    (python3.withPackages (ps:
+      with ps; [
+        pillow
+        tkinter
+      ]))
     libnotify
   ];
 }
