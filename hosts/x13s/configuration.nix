@@ -12,7 +12,7 @@
   # Use the systemd-boot EFI boot loader.
   # enable this for boot issues
   # we are using grub for dual boot potential
-  boot.loader.systemd-boot.enable = false;
+  boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "armdeck";
@@ -111,13 +111,6 @@
   ];
 
   boot.loader.timeout = 3;
-  boot.loader.grub = {
-    enable = true;
-    device = "nodev";
-    efiSupport = true;
-    useOSProber = true;
-    enableCryptodisk = true;
-  };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
 
