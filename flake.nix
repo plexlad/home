@@ -12,71 +12,86 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, ... } @ inputs:
-    let
-      source = "git+https://git.sr.ht/~toastielad/home";
-      system = {
-        arch = "aarch64-linux";
-        amd = "x86_64-linux";
-      };
+  outputs = {
+    nixpkgs,
+    home-manager,
+    ...
+  } @ inputs: let
+    source = "git+https://git.sr.ht/~toastielad/home";
+    system = {
+      arch = "aarch64-linux";
+      amd = "x86_64-linux";
+    };
 
-      # configure your users
-      # system = system type that you are using
-      # username = the name of your user and home directory
-      # hostname = computer configuration to use
-      # config = name of the configuration kept in config
-      homes = [
-        {
-          system = system.arch;
-          username = "toastielad";
-          hostname = "x13s";
-          config = "canti";
-        }
-        {
-          system = system.amd;
-          username = "toastielad";
-          hostname = "wsl";
-          config = "canti";
-        }
-      ];
+    # configure your users
+    # system = system type that you are using
+    # username = the name of your user and home directory
+    # hostname = computer configuration to use
+    # config = name of the configuration kept in config
+    homes = [
+      {
+        system = system.arch;
+        username = "toastielad";
+        hostname = "x13s";
+        config = "canti";
+      }
+      {
+        system = system.amd;
+        username = "toastielad";
+        hostname = "wsl";
+        config = "canti";
+      }
+    ];
 
-      # Generate home configurations
-      generatedHomemanagerConfigs = builtins.listToAttrs (map (home: {
+    # Generate home configurations
+    generatedHomemanagerConfigs = builtins.listToAttrs (map (home: {
         name = "${home.username}@${home.hostname}";
         value = home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs { system = home.system; config.allowUnfree = true; };
+          pkgs = import nixpkgs {
+            system = home.system;
+            overlays = [
+              inputs.nur.overlays.default
+            ];
+            config.allowUnfree = true;
+          };
           modules = [
             ./configs/${home.config}/home.nix
             {
               _module.args.username = home.username;
               _module.args.hostname = home.hostname;
               _module.args.source = source;
+              _module.args.inputs = inputs;
             }
           ];
         };
-      }) homes);
-    in {
-      homeConfigurations = generatedHomemanagerConfigs;
+      })
+      homes);
+  in {
+    homeConfigurations = generatedHomemanagerConfigs;
 
-      nixosConfigurations.x13s = inputs.nixpkgs.lib.nixosSystem {
-        system = system.arch;
-        modules = [
-          ./hosts/x13s/configuration.nix
-          inputs.nixos-x13s.nixosModules.default
-          {
-            nixos-x13s = {
-              enable = true;
-              kernel = "mainline";
-            };
-            networking.modemmanager.fccUnlockScripts = [];
-            nixpkgs.config.allowUnfree = true;
-          }
-          {
-            _module.args = { inherit source; };
-          }
-        ];
-      };
+    nixosConfigurations.x13s = inputs.nixpkgs.lib.nixosSystem {
+      system = system.arch;
+      modules = [
+        ./hosts/x13s/configuration.nix
+        inputs.nixos-x13s.nixosModules.default
+        {
+          nixos-x13s = {
+            enable = true;
+            kernel = "mainline";
+          };
+          networking.modemmanager.fccUnlockScripts = [];
+          nixpkgs.config.allowUnfree = true;
+        }
+        {
+          _module.args = {inherit source;};
+        }
+      ];
     };
+  };
 }
