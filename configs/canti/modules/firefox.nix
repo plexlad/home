@@ -132,8 +132,20 @@ in {
       OfferToSaveLogins = false;
       PasswordManagerEnabled = false;
       SearchBar = "unified";
-      ExtensionSettings = { "*".installation_mode = "allowed"; };
+      ExtensionSettings = {
+        "*" = {
+          allowed_types = ["extension" "theme" "dictionary"];
+          blocked_install_message = "Rebuild your home manager config!";
+          install_sources = ["*"];
+          installation_mode = "allowed";
+          #installation_mode = "blocked";
+          restricted_domains = [];
+        };
+      };
       Preferences = {
+        "extensions.autoDisableScopes" = 0;
+        "extensions.enabledScopes" = 15; # could be security risk with extensions
+
         "browser.newtabpage.pinned" = "lock-empty-string";
         "browser.topsites.contile.enabled" = "lock-false";
 
