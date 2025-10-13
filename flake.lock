@@ -71,11 +71,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1733585906,
-        "narHash": "sha256-rS8ptnJmVzAptMz4Zivr7oYNKnesa6b1bghRA3vtZco=",
+        "lastModified": 1760066043,
+        "narHash": "sha256-cFRIZo28Hz6vQ7PA9vSoVWk68AvrD7ehTNebRsHLYE0=",
         "owner": "BrainWart",
         "repo": "x13s-nixos",
-        "rev": "0413fb351a46350a8f7000a3e4f43024c935ec14",
+        "rev": "b54640293d8185d1212631d433f16e83839eacf0",
         "type": "github"
       },
       "original": {
