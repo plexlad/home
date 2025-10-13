@@ -49,6 +49,8 @@
     vscodium # for class work
     pavucontrol # volume control
     protonvpn-cli # vpn
+    bitwarden-desktop # password manager
+    bitwarden-cli
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -81,6 +83,8 @@
     discordo
     webcord
     fastfetch
+    tor
+    #tor-browser
 
     # fonts
     maple-mono.variable

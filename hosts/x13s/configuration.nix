@@ -1,11 +1,8 @@
 # Edit this configuration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-{ pkgs, ... }:
-
-{
-  imports =[
+{pkgs, ...}: {
+  imports = [
     ./hardware-configuration.nix
   ];
 
@@ -49,7 +46,7 @@
 
   users.users.toastielad = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkManager" ];
+    extraGroups = ["wheel" "networkManager"];
     shell = pkgs.zsh;
   };
 
@@ -64,15 +61,15 @@
     curl
     systemd
   ];
-  
+
   # Added wayland tiling window managers
   programs.sway = {
-   enable = true;
-   wrapperFeatures.gtk = true;
+    enable = true;
+    wrapperFeatures.gtk = true;
   };
   programs.hyprland = {
-   enable = true;
-   xwayland.enable = true;
+    enable = true;
+    xwayland.enable = true;
   };
 
   environment.sessionVariables = {
@@ -84,18 +81,13 @@
 
   #fonts.packages = with pkgs; [];
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
-
   # nice looking boot menu
   boot.plymouth = {
     enable = true;
     theme = "red_loader";
     themePackages = with pkgs; [
       (adi1090x-plymouth-themes.override {
-        selected_themes = [ "red_loader" ];
+        selected_themes = ["red_loader"];
       })
     ];
   };
@@ -112,7 +104,20 @@
 
   boot.loader.timeout = 3;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
+  nix.settings.experimental-features = ["nix-command" "flakes" "pipe-operators"];
+  nixpkgs.config.allowUnsupportedSystem = true;
+
+  services.tailscale.enable = true;
+
+  hardware.bluetooth = {
+    enable = true;
+    settings = {
+      General = {
+        Experimental = true;
+      };
+    };
+  };
+  services.blueman.enable = true;
 
   system.stateVersion = "25.05"; # Did you read the comment?
 }

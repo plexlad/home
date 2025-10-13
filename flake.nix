@@ -69,7 +69,8 @@
                 _module.args.source = source;
                 _module.args.inputs = inputs;
               }
-            ] ++ (utils.validFiles ./configs/${home.config}/modules);
+            ]
+            ++ (utils.validFiles ./configs/${home.config}/modules);
         };
       })
       homes);
@@ -77,20 +78,24 @@
     utils = import ./utils.nix {lib = nixpkgs.lib;};
   in {
     homeConfigurations = generatedHomemanagerConfigs;
-
     nixosConfigurations.x13s = inputs.nixpkgs.lib.nixosSystem {
       system = system.arch;
       modules = [
         ./hosts/x13s/configuration.nix
         inputs.nixos-x13s.nixosModules.default
-        {
+        ({
+          pkgs,
+          lib,
+          ...
+        }: {
           nixos-x13s = {
             enable = true;
             kernel = "mainline";
+            bluetoothMac = "02:00:00:00:00:01";
           };
           networking.modemmanager.fccUnlockScripts = [];
           nixpkgs.config.allowUnfree = true;
-        }
+        })
         {
           _module.args = {inherit source;};
         }
