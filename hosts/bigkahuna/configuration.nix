@@ -30,6 +30,7 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
+    git
   ];
 
   services.tailscale = {
@@ -45,11 +46,25 @@
     };
   };
 
+  services.k3s = {
+    enable = true;
+    role = "server";
+  };
+
+  virtualisation.docker.enable = true;
+
   networking.firewall = {
     enable = true;
     trustedInterfaces = [ "tailscale0" ];
-    allowedTCPPorts = [ 22 ];
+    allowedTCPPorts = [
+      22   # ssh
+      6443 # k3s
+    ];
+    allowedUDPPorts = [
+      8472 # internode networking k3s (not active but could be used)
+    ];
   };
+
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
@@ -69,6 +84,4 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "25.05"; # Did you read the comment?
-
 }
-

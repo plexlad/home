@@ -51,6 +51,7 @@
     protonvpn-cli # vpn
     bitwarden-desktop # password manager
     bitwarden-cli
+    audacity # audio editing
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
