@@ -68,7 +68,7 @@
           modules =
             [
               ./configs/${home.config}/home.nix
-              agenix.homeModules.default
+              agenix.homeManagerModules.default
               {
                 _module.args.username = home.username;
                 _module.args.hostname = home.hostname;
