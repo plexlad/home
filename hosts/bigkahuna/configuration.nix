@@ -60,12 +60,11 @@ in {
   services.k3s = {
     enable = true;
     role = "server";
-    serverExtraArgs = [
+    extraFlags = [
       "--advertise-address=${tailscaleIp}"
       "--tls-san=${tailscaleIp}"
       "--write-kubeconfig-mode=0644"
     ];
-    writeKubeconfig = true;
   };
 
   virtualisation.docker.enable = true;
