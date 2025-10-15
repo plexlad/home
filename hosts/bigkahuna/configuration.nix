@@ -3,8 +3,10 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 { config, lib, pkgs, ... }:
-
-{
+let
+  username = "toastielad";
+  tailscaleIp = "100.71.139.6";
+in {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
@@ -19,12 +21,21 @@
   time.timeZone = "America/Denver";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.toastielad = {
+  users.users.${username} = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkManager" ]; # Enable ‘sudo’ for the user.
-    packages = with pkgs; [
-      tree
-    ];
+      #systemd.services.copyK3sKubeconfig = {
+      #  description = "Copy k3s kubeconfig to user's home directory";
+      #  after = [ "k3s.service" ];
+      #  wantedBy = [ "multi-user.target" ];
+      #  serviceConfig = {
+      #    Type = "oneshot";
+      #    ExecStart = "${pkgs.coreutils}/bin/cp /etc/rancher/k3s/k3s.yaml /home/${username}/.kube/config";
+      #    ExecStartPost = "${pkgs.coreutils}/bin/chown ${username}:${username} /home/${username}/.kube/config";
+      #    RemainAfterExit = true;
+      #  };
+      #  install.wantedBy = [ "multi-user.target" ];
+      #};
   };
 
   environment.systemPackages = with pkgs; [
@@ -49,6 +60,12 @@
   services.k3s = {
     enable = true;
     role = "server";
+    serverExtraArgs = [
+      "--advertise-address=${tailscaleIp}"
+      "--tls-san=${tailscaleIp}"
+      "--write-kubeconfig-mode=0644"
+    ];
+    writeKubeconfig = true;
   };
 
   virtualisation.docker.enable = true;
@@ -64,7 +81,6 @@
       8472 # internode networking k3s (not active but could be used)
     ];
   };
-
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
