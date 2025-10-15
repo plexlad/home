@@ -152,6 +152,7 @@ in {
     hmg = "home-manager switch --flake ${source}#${username}@${hostname}";
     nrs = "sudo nixos-rebuild switch --flake";
     nrg = "sudo nixos-rebuild switch --flake ${source}#${hostname}";
+    big-build = "sudo nixos-rebuild --flake .#bigkahuna --target-host toastielad@bigkahuna --build-host toastielad@bigkahuna --sudo --ask-sudo-password switch";
   };
 
   # Shell configuration (don't forget to set shell to zsh!)
