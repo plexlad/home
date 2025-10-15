@@ -16,11 +16,16 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     nixpkgs,
     home-manager,
+    agenix,
     ...
   } @ inputs: let
     source = "git+https://git.sr.ht/~toastielad/home";
@@ -63,6 +68,7 @@
           modules =
             [
               ./configs/${home.config}/home.nix
+              agenix.homeModules.default
               {
                 _module.args.username = home.username;
                 _module.args.hostname = home.hostname;
@@ -83,6 +89,7 @@
         system = system.arch;
         modules = [
           ./hosts/x13s/configuration.nix
+          agenix.nixosModules.default
           inputs.nixos-x13s.nixosModules.default
           ({
             pkgs,
@@ -106,6 +113,7 @@
         system = system.amd;
         modules = [
           ./hosts/bigkahuna/configuration.nix
+          agenix.nixosModules.default
           {
             nixpkgs.config.allowUnfree = true;
             _module.args = {inherit source;};
