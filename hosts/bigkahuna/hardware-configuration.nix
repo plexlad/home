@@ -35,4 +35,39 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+  # NFS setup for k3s cluster
+  services.lvm.enable = true;
+  fileSystems."/mnt/nfsdata" = {
+    device = "/dev/vg-nfs/nfsdata";
+    fsType = "ext4";
+    options = "nofail";
+  };
+  fileSystems."/export/data" = {
+    device = "/mnt/nfsdata";
+    options = [ "bind" ];
+  };
+
+  services.nfs.server = {
+    enable = true;
+    lockdPort = 4001;
+    mountdPort = 4002;
+    statdPort = 4000;
+
+    exports = ''
+      # Local network
+      /export/data 192.168.1.0/24(rw,sync,no_subtree_check,fsid=0)
+      # Tailscale
+      /export/data 100.64.0.0/10(rw,sync,no_subtree_check,fsid=0)
+    '';
+  };
+
+  boot.supportedFilesystems = [ "nfs" ];
+  services.rpcbind.enable = true;
+
+  networking.firewall = {
+    allowedTCPPorts = [ 111 2049 4000 4001 4002 20048 ];
+    allowedUDPPorts = [ 111 2049 4000 4001 4002 20048 ];
+    trustedInterfaces= [ "tailscale0" ];
+  };
 }

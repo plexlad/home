@@ -52,6 +52,7 @@
     bitwarden-desktop # password manager
     bitwarden-cli
     audacity # audio editing
+    prismlauncher # minecraft launcher
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -76,6 +77,7 @@
     live-server # html
     # kubernetes development
     kubectl
+    kubernetes-helm
     arkade
     k9s
 
