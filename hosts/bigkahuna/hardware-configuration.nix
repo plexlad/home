@@ -41,7 +41,7 @@
   fileSystems."/mnt/nfsdata" = {
     device = "/dev/vg-nfs/nfsdata";
     fsType = "ext4";
-    options = "nofail";
+    options = [ "nofail" ];
   };
   fileSystems."/export/data" = {
     device = "/mnt/nfsdata";
