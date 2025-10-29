@@ -53,6 +53,9 @@
     bitwarden-cli
     audacity # audio editing
     prismlauncher # minecraft launcher
+    #zotero # reference manager
+    chromium # alternative browser
+    notesnook # note taking app
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
@@ -80,6 +83,7 @@
     kubernetes-helm
     arkade
     k9s
+    argocd
 
     # other
     reaper

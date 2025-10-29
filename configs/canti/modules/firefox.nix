@@ -10,14 +10,14 @@
   ...
 }: let
   # use for custom homepage
-  homepage = "about:blank";
+  homepage = "http://home";
   extensionsToInstall = with pkgs.nur.repos.rycee.firefox-addons; [
     ublock-origin
     privacy-badger
     vimium
     pywalfox
-    pronoundb
     proton-pass
+    bitwarden
   ];
 
   # Meticulous setter stuff here
@@ -148,7 +148,7 @@ in {
         "browser.tabs.tabmanager.enabled" = false;
         "sidebar.position_start" = true; # position to right
 
-        # added permissions for 
+        # added permissions for
         "extensions.autoDisableScopes" = 0;
         "extensions.enabledScopes" = 15; # could be security risk with extensions
 
