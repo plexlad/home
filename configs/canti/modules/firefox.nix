@@ -18,6 +18,7 @@
     pywalfox
     proton-pass
     bitwarden
+    blocktube
   ];
 
   # Meticulous setter stuff here
