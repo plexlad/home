@@ -233,8 +233,8 @@ in {
 
   programs.git = {
     enable = true;
-    userEmail = "brock@deplex.us";
-    userName = "plexlad";
+    settings.user.email = "brock@deplex.us";
+    settings.user.name = "plexlad";
   };
 
   # Tools
