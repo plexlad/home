@@ -56,6 +56,7 @@
     #zotero # reference manager
     chromium # alternative browser
     notesnook # note taking app
+    logseq # other testing for note taking
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
