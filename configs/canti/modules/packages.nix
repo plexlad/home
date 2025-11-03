@@ -18,6 +18,7 @@
     bat # better cat
     wl-clipboard # Make clipboard work
     swww
+    unzip
 
     # window manager
     # make sure to install the one of your choice on your system!
@@ -85,6 +86,8 @@
     arkade
     k9s
     argocd
+    dotnet-sdk
+    omnisharp-roslyn
 
     # other
     reaper

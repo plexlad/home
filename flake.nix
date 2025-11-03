@@ -1,5 +1,5 @@
 {
-  description = "Home Manager configuration of user";
+  description = "plexlad home machines, with NixOS and home-manager";
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
