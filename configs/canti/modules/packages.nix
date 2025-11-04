@@ -93,7 +93,7 @@
     # other
     reaper
     discordo
-    webcord
+    vesktop
     fastfetch
     tor
     #tor-browser
