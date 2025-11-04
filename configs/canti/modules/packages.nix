@@ -39,6 +39,7 @@
     imagemagick # colorscheme backend
     grim # screenshot
     slurp # region selection
+    swappy # screenshot annotation
     bluetuith # bluetooth manager
     libreoffice # office suite
     mpd # local music listening
