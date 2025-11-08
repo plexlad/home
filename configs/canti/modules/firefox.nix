@@ -19,18 +19,8 @@
     proton-pass
     bitwarden
     blocktube
+    zotero-connector
   ];
-
-  # Meticulous setter stuff here
-  # maps extensions to ExtensionSettings format
-  #extensionsToInstall = builtins.listToAttrs (map (entry: {
-  #    name = entry.name;
-  #    value = {
-  #      installation_mode = "force_installed";
-  #      install_url = entry.url;
-  #    };
-  #  })
-  #  extensions);
 
   buildFirefoxXpiAddon = {
     name,
