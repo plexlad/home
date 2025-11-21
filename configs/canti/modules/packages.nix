@@ -1,4 +1,18 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  #zoteroPackage = pkgs.stdenv.mkDerivation {
+  #  name = "zotero";
+  #  version = "8.0-beta.13"
+  #  src = pkgs.fetchurl {
+  #    url = "https://www.zotero.org/download/client/dl?platform=linux-arm64&channel=beta";
+  #    sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  #  };
+
+  #  buildPhase = "mkdir -p $out/opt/zotero";
+  #  installPhase = ''
+  #    cp -r $src/* $out/opt/zotero/
+  #  '';
+  #};
+in {
   home.packages = with pkgs; [
     # system tools
     neovim # code/text editor
@@ -50,7 +64,7 @@
     hyprpicker # color picker
     vscodium # for class work
     pavucontrol # volume control
-    protonvpn-cli # vpn
+    protonvpn-gui # vpn
     bitwarden-desktop # password manager
     bitwarden-cli
     audacity # audio editing
@@ -59,6 +73,12 @@
     chromium # alternative browser
     notesnook # note taking app
     logseq # other testing for note taking
+    speedcrunch # calculators
+    fex # compatibility layer (for steam!)
+    bash # for use with fex
+    squashfuse # for use with fex
+    squashfsTools # for use with fex
+    #steam-run
 
     # for coding purposes
     tree-sitter # Used with neovim grammars

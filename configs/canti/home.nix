@@ -81,6 +81,7 @@
       "waybar/config" = ./src/waybar/config;
       "wofi" = ./src/wofi;
       "hypr" = ./src/hypr;
+      "aerc" = ./src/aerc;
     };
   };
 

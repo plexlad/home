@@ -60,6 +60,11 @@
     wget
     curl
     systemd
+    fex
+    steam
+    #(steam.override {
+    #  nativeOnly = false; # allow x86 steam in fhsenv
+    #})
   ];
 
   # Added wayland tiling window managers
@@ -118,6 +123,9 @@
     };
   };
   services.blueman.enable = true;
+
+  #programs.steam.enable = true;
+  hardware.opengl.enable = true;
 
   system.stateVersion = "25.05"; # Did you read the comment?
 }
