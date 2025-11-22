@@ -81,9 +81,13 @@
       "waybar/config" = ./src/waybar/config;
       "wofi" = ./src/wofi;
       "hypr" = ./src/hypr;
-      "aerc" = ./src/aerc;
+      "aerc/aerc.conf" = ./src/aerc/aerc.conf;
+      "aerc/binds.conf" = ./src/aerc/binds.conf;
     };
   };
+
+  # [composer]
+  # editor=nvim +'set showtabline=0'
 
   # Used to map files to their source paths
   toSource = configDirName: dotfilesPath: {

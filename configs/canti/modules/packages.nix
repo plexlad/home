@@ -33,6 +33,7 @@ in {
     wl-clipboard # Make clipboard work
     swww
     unzip
+    killall
 
     # window manager
     # make sure to install the one of your choice on your system!
