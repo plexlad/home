@@ -56,9 +56,11 @@
 
     exports = ''
       # Local network
-      /export/data 192.168.1.0/24(rw,sync,no_subtree_check,fsid=0)
+      /export/data 192.168.1.0/24(rw,sync,no_subtree_check)
       # Tailscale
-      /export/data 100.64.0.0/10(rw,sync,no_subtree_check,fsid=0)
+      /export/data 100.64.0.0/10(rw,sync,no_subtree_check)
+      # Perms for Syncthing containers
+      /export/data/syncthing 100.64.0.0/10(rw,sunc,no_subtree_check,no_root_squash)
     '';
   };
 
