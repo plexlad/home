@@ -16,6 +16,7 @@ in {
   home.packages = with pkgs; [
     # system tools
     neovim # code/text editor
+    helix # alternative code/text editor
     tmux # terminal multiplexer
     ripgrep # grep replacement
     git
@@ -45,8 +46,10 @@ in {
     # hyprland
     hyprlock
     hypridle
+    hyprmon
 
     # utility
+    wiremix # pipewire volume mixer
     hydroxide # protonmail email server
     aerc # terminal email client
     pywal16 # colorscheme generation
@@ -55,7 +58,7 @@ in {
     grim # screenshot
     slurp # region selection
     swappy # screenshot annotation
-    bluetuith # bluetooth manager
+    bluetui # bluetooth manager
     libreoffice # office suite
     mpd # local music listening
     mpc # local music control
