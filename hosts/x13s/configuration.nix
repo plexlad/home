@@ -46,7 +46,7 @@
 
   users.users.toastielad = {
     isNormalUser = true;
-    extraGroups = ["wheel" "networkManager"];
+    extraGroups = [ "wheel" "networkManager" "docker" ];
     shell = pkgs.zsh;
   };
 
@@ -61,10 +61,7 @@
     curl
     systemd
     fex
-    steam
-    #(steam.override {
-    #  nativeOnly = false; # allow x86 steam in fhsenv
-    #})
+    #steam
   ];
 
   # Added wayland tiling window managers
@@ -126,6 +123,11 @@
 
   #programs.steam.enable = true;
   hardware.opengl.enable = true;
+
+  virtualisation.docker = {
+    enable = true;
+    rootless = { enable = true; setSocketVariable = true; };
+  };
 
   system.stateVersion = "25.05"; # Did you read the comment?
 }
