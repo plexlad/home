@@ -68,7 +68,7 @@ in {
     hyprpicker # color picker
     vscodium # for class work
     pavucontrol # volume control
-    protonvpn-gui # vpn
+    #protonvpn-gui # vpn
     bitwarden-desktop # password manager
     bitwarden-cli
     audacity # audio editing
@@ -113,10 +113,10 @@ in {
     argocd
     dotnet-sdk
     omnisharp-roslyn
+    sphinx
 
     # other
     reaper
-    discordo
     vesktop
     fastfetch
     tor

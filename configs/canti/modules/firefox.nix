@@ -17,9 +17,7 @@
     vimium
     pywalfox
     proton-pass
-    bitwarden
-    blocktube
-    zotero-connector
+    #bitwarden
   ];
 
   buildFirefoxXpiAddon = {
