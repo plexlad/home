@@ -17,6 +17,7 @@
     vimium
     pywalfox
     proton-pass
+    wallabagger
     #bitwarden
   ];
 
