@@ -46,7 +46,7 @@
 
   users.users.toastielad = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkManager" "docker" ];
+    extraGroups = [ "wheel" "networkManager" "docker" "kvm" ];
     shell = pkgs.zsh;
   };
 
@@ -128,6 +128,8 @@
     enable = true;
     rootless = { enable = true; setSocketVariable = true; };
   };
+
+  services.flatpak.enable = true;
 
   system.stateVersion = "25.05"; # Did you read the comment?
 }

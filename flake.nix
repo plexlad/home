@@ -20,6 +20,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    #nixos-muvm-fex = {
+    #  url = "github:nrabulinski/nixos-muvm-fex";
+    #  inputs.nixpkgs.follows = "nixpkgs";
+    #};
   };
 
   outputs = {
@@ -62,6 +66,16 @@
             system = home.system;
             overlays = [
               inputs.nur.overlays.default
+              #inputs.nixos-muvm-fex.overlays.default
+              #(self: super: let
+              #  x86pkgs = import builtins.path {
+              #    system = "x86_64-linux";
+              #    config.allowUnfree = true;
+              #  };
+              #in {
+              #  inherit (x86pkgs) steam;
+              #  box64 = super.box64;
+              #})
             ];
             config.allowUnfree = true;
           };

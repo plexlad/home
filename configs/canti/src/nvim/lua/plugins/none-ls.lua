@@ -2,15 +2,17 @@ return {
   "nvimtools/none-ls.nvim",
   event = "VeryLazy",
   config = function()
-    require("null-ls").setup({
+    local null = require("null-ls")
+    null.setup({
       sources = {
         -- Adjust this for formatting
         -- Builtin completion sources here v
         -- https://github.com/nvimtools/none-ls.nvim/blob/main/doc/BUILTINS.md
-        require("null-ls").builtins.formatting.stylua,
-        require("null-ls").builtins.formatting.gofmt,
-        require("null-ls").builtins.formatting.alejandra,
-        require("null-ls").builtins.formatting.prettier,
+        null.builtins.formatting.stylua,
+        null.builtins.formatting.gofmt,
+        null.builtins.formatting.alejandra,
+        null.builtins.formatting.prettier,
+        null.builtins.formatting.typstyle,
       },
     })
   end,

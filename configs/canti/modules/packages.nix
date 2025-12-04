@@ -32,9 +32,10 @@ in {
     impala # wifi tui
     bat # better cat
     wl-clipboard # Make clipboard work
-    swww
-    unzip
-    killall
+    swww # wallaper
+    unzip # for extracting files
+    killall # for scripts
+    muvm # virtual machine manager (steam)
 
     # window manager
     # make sure to install the one of your choice on your system!
@@ -80,8 +81,13 @@ in {
     speedcrunch # calculators
     fex # compatibility layer (for steam!)
     bash # for use with fex
+    box64 # for use with steam
+    box86 # for use with steam
     squashfuse # for use with fex
     squashfsTools # for use with fex
+    #(pkgs.callPackage ../muvm.nix {})
+    #heroic # games
+    #lutris # games
     #steam-run
 
     # for coding purposes
@@ -89,6 +95,7 @@ in {
     gcc
     go
     gopls
+    air # for making go pleasant
     lua
     stylua
     lua-language-server
@@ -120,6 +127,8 @@ in {
     vesktop
     fastfetch
     tor
+    typst # document preparation system
+    typst-live
     #tor-browser
 
     # fonts

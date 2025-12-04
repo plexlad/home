@@ -1,5 +1,11 @@
 return {
   {
+    "norcalli/nvim-colorizer.lua",
+    setup = function()
+      require("colorizer").setup()
+    end,
+  },
+  {
     "uga-rosa/ccc.nvim",
     setup = function()
       local ccc = require("ccc")
@@ -12,7 +18,7 @@ return {
         inputs = {
           ccc.input.hsl,
           ccc.input.cmyk,
-          ccc.input.rgp,
+          ccc.input.rgb,
         },
       })
     end,
