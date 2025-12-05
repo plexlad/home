@@ -6,6 +6,32 @@
   lib,
   ...
 }: let
+  dirs = {
+    home = "/home/${username}";
+    config = "/home/${username}/.config";
+  };
+  
+  # file farms to be moved around
+  filesToMap = {
+    home = {
+      "${dirs.home}/.p10k.zsh" = ./src/zsh/.p10k.zsh;
+      "${dirs.home}/.local/bin/style_wofi.sh" = ./src/wofi/style_wofi.sh;
+    };
+    config = {
+      "nvim/init.lua" = ./src/nvim/init.lua;
+      "nvim/lua" = ./src/nvim/lua;
+      "mpd/mpd.conf" = ./src/mpd/mpd.conf;
+      "rmpc" = ./src/rmpc;
+      "ghostty/themes" = ./src/ghostty/themes;
+      "waybar/config" = ./src/waybar/config;
+      "wofi" = ./src/wofi;
+      "hypr" = ./src/hypr;
+      "aerc/aerc.conf" = ./src/aerc/aerc.conf;
+      "aerc/binds.conf" = ./src/aerc/binds.conf;
+      "mopidy" = ./src/mopidy;
+    };
+  };
+
   # Adds configuration options based on the host
   # Needs options per edited files
   hostOptions = {
@@ -62,29 +88,6 @@
     ];
   };
 
-  dirs = {
-    home = "/home/${username}";
-    config = "/home/${username}/.config";
-  };
-
-  filesToMap = {
-    home = {
-      "${dirs.home}/.p10k.zsh" = ./src/zsh/.p10k.zsh;
-      "${dirs.home}/.local/bin/style_wofi.sh" = ./src/wofi/style_wofi.sh;
-    };
-    config = {
-      "nvim/init.lua" = ./src/nvim/init.lua;
-      "nvim/lua" = ./src/nvim/lua;
-      "mpd/mpd.conf" = ./src/mpd/mpd.conf;
-      "rmpc" = ./src/rmpc;
-      "ghostty/themes" = ./src/ghostty/themes;
-      "waybar/config" = ./src/waybar/config;
-      "wofi" = ./src/wofi;
-      "hypr" = ./src/hypr;
-      "aerc/aerc.conf" = ./src/aerc/aerc.conf;
-      "aerc/binds.conf" = ./src/aerc/binds.conf;
-    };
-  };
 
   # [composer]
   # editor=nvim +'set showtabline=0'
