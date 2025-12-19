@@ -85,6 +85,7 @@ in {
     box86 # for use with steam
     squashfuse # for use with fex
     squashfsTools # for use with fex
+    ragenix # encryption tooling
     #(pkgs.callPackage ../muvm.nix {})
     #heroic # games
     #lutris # games
@@ -101,6 +102,7 @@ in {
     lua-language-server
     luajitPackages.luarocks
     nodejs
+    deno
     zulu
     ruby
     nil
@@ -124,6 +126,8 @@ in {
 
     # other
     reaper
+    audacity
+    obs-studio
     vesktop
     fastfetch
     tor

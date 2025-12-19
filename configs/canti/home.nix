@@ -28,7 +28,7 @@
       "hypr" = ./src/hypr;
       "aerc/aerc.conf" = ./src/aerc/aerc.conf;
       "aerc/binds.conf" = ./src/aerc/binds.conf;
-      "mopidy" = ./src/mopidy;
+      #"mopidy" = ./src/mopidy;
     };
   };
 

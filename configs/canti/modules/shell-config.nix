@@ -1,4 +1,4 @@
-{pkgs, source, username, hostname, ...}: {
+{pkgs, source, username, hostname, config, ...}: {
   # Shell Aliases
   home.shellAliases = {
     g = "lazygit";
