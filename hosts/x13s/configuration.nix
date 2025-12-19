@@ -46,7 +46,7 @@
 
   users.users.toastielad = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkManager" "docker" "kvm" ];
+    extraGroups = [ "wheel" "networkManager" "docker" "kvm" "adbusers" "kvm" ];
     shell = pkgs.zsh;
   };
 
@@ -132,4 +132,7 @@
   services.flatpak.enable = true;
 
   system.stateVersion = "25.05"; # Did you read the comment?
+
+  # GrapheneOS install
+  programs.adb.enable = true;
 }
