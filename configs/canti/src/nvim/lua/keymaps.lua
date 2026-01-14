@@ -1,6 +1,6 @@
 -- Default keymaps
 local opts = { noremap = true, silent = true }
-local km = vim.api.nvim_set_keymap
+local km = vim.keymap.set
 
 vim.g.mapleader = " "
 vim.g.localmapleader = " "
@@ -11,6 +11,7 @@ km("n", "<C-h>", "<C-w>h", opts)
 km("n", "<C-j>", "<C-w>j", opts)
 km("n", "<C-k>", "<C-w>k", opts)
 km("n", "<C-l>", "<C-w>l", opts)
+km("n", "<BS>", "<C-w>h", opts)
 
 -- Window Split
 km("n", "<leader>wv", ":vertical split<CR>", opts)

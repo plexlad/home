@@ -90,10 +90,14 @@ in {
     #heroic # games
     #lutris # games
     #steam-run
+    signal-desktop # messaging app
+    signal-cli # messaging app cli
+    hut # sourcehut cli
 
     # for coding purposes
     tree-sitter # Used with neovim grammars
     gcc
+    gnumake
     go
     gopls
     air # for making go pleasant
