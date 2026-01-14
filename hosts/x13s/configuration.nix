@@ -135,4 +135,6 @@
 
   # GrapheneOS install
   programs.adb.enable = true;
+
+  boot.loader.systemd-boot.configurationLimit = 5;
 }

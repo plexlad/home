@@ -7,6 +7,7 @@
     ll = "eza -alh";
     t = "tmux";
     v = "nvim";
+    e = "exit";
     # System building functionality
     # Intent is to be able to test but also build self
     hms = "home-manager switch --flake";
