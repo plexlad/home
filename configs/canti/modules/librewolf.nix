@@ -9,7 +9,8 @@
       "network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
       "network.cookie.lifetimePolicy" = 0;
       "privacy.resistFingerprinting" = true;
-      "privacy.resistFingerprinting.letterboxing" = true;
+      # letterboxing makes the window look weird, but less trackable
+      #"privacy.resistFingerprinting.letterboxing" = true;
       "privacy.clearOnShutdown.history" = true;
       "privacy.clearOnShutdown.cookies" = true;
       "media.autoplay.default" = 1;
