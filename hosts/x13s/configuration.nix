@@ -34,7 +34,7 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd hyprland"; # or your WM
+          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-hyprland"; # or your WM
           user = "greeter";
         };
       };
@@ -46,7 +46,16 @@
 
   users.users.toastielad = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkManager" "docker" "kvm" "adbusers" "kvm" ];
+    extraGroups = [ 
+      "wheel"
+      "networkManager"
+      "docker"
+      "kvm"
+      "adbusers"
+      "kvm"
+      "plugdev"
+      "dialout"
+    ];
     shell = pkgs.zsh;
   };
 
@@ -72,6 +81,12 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+  };
+  programs.niri.enable = true;
+  programs.xwayland.enable = true;
+  programs.dwl = {
+    enable = true;
+    package = 
   };
 
   environment.sessionVariables = {

@@ -49,4 +49,31 @@
   };
 
   systemd.tmpfiles.rules = [ "d /mnt/nfs 0755 root root -" ];
+
+  # adding support for stl-sdr radio
+  hardware.rtl-sdr.enable = true;
+  # if anyone wanted to watch TV sorry I guess
+  # instructions from here https://github.com/sdr-enthusiasts/gitbook-adsb-guide/blob/main/setting-up-rtl-sdrs/blacklist-kernel-modules.md
+  boot.blacklistedKernelModules = [
+    "dvb_core"
+    "dvb_usb_rtl2832u"
+    "dvb_usb_rtl28xxu"
+    "dvb_usb_v2"
+    "r820t"
+    "rtl2832"
+    "rtl2832_sdr"
+    "rtl2830"
+    "rtl2838"
+  ];
+
+  # not yet added to the device tree
+  systemd.suppressedSystemUnits = [ "tpm2.target" ];
+  security.tpm2.enable = false;
+  security.tpm2.tctiEnvironment.enable = false;
+  security.tpm2.pkcs11.enable = false;
+  systemd.units."dev-tpmrm0.device".overrideStrategy = "asDropin";
+  systemd.units."dev-tpmrm0.device".text = ''
+    [Unit]
+    JobRunningTimeoutSec=0
+  '';
 }
