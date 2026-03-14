@@ -55,6 +55,9 @@
       bind-key -n C-j select-pane -D
       bind-key -n C-k select-pane -U
       bind-key -n C-l select-pane -R
+
+      set -gq allow-passthrough on
+      set -g visual-activity off
     '';
     plugins = [
       {

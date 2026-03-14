@@ -50,7 +50,7 @@
         from = ./src/ghostty/config;
         to = "${dirs.config}/ghostty/config";
         options = {
-          theme = "dark:Builtin Solarized Dark,light:Builtin Solarized Light";
+          theme = "dark:solarized-dark,light:solarized-light";
         };
       }
       {
@@ -159,7 +159,6 @@ in {
   };
 
   home.pointerCursor = {
-    # Include configuration generation for things I may want
     enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";

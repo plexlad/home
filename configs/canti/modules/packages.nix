@@ -1,4 +1,4 @@
-{pkgs, ...}: let
+{pkgs, lib, ...}: let
   #zoteroPackage = pkgs.stdenv.mkDerivation {
   #  name = "zotero";
   #  version = "8.0-beta.13"
@@ -12,10 +12,25 @@
   #    cp -r $src/* $out/opt/zotero/
   #  '';
   #};
+
+  dwl-patched = pkgs.dwl.overrideAttrs (old: {
+    configH = ../src/dwl/config.h;
+    enableXWayland = true;
+    buildInputs = (old.buildInputs or []) ++ [
+      pkgs.libdrm
+      pkgs.fcft
+    ];
+    patches = (old.patches or []) ++ [
+      (pkgs.fetchpatch {
+        url = "https://codeberg.org/dwl/dwl-patches/raw/branch/main/patches/bar/bar-0.7.patch";
+        sha256 = "sha256-WbT3wp3hIp6ixud9q27F+hn7zq/4be6ZUpGWtCWX9tw=";
+      })
+    ];
+  });
 in {
   home.packages = with pkgs; [
     # system tools
-    neovim # code/text editor
+    #neovim # code/text editor
     helix # alternative code/text editor
     tmux # terminal multiplexer
     ripgrep # grep replacement
@@ -36,21 +51,26 @@ in {
     unzip # for extracting files
     killall # for scripts
     muvm # virtual machine manager (steam)
+    man
 
     # window manager
     # make sure to install the one of your choice on your system!
-    # sway
+    sway
+    dwl-patched
     wofi
     waybar
     swaylock
     mpvpaper
-    # hyprland
+    hyprland
     hyprlock
     hypridle
     hyprmon
 
     # utility
     wiremix # pipewire volume mixer
+    mixxx # alsa volume mixer
+    protonvpn-gui # vpn
+    proton-vpn-cli # protonvpn cli
     hydroxide # protonmail email server
     aerc # terminal email client
     pywal16 # colorscheme generation
@@ -62,6 +82,7 @@ in {
     bluetui # bluetooth manager
     libreoffice # office suite
     mpd # local music listening
+    mopidy-argos # music gui for listening for mopidy
     mpc # local music control
     rmpc # local music listening client
     zathura # pdf viewer
@@ -94,9 +115,25 @@ in {
     signal-cli # messaging app cli
     hut # sourcehut cli
 
+    # radio
+    chirp # for programming radios
+    satdump # satellite decoder
+    gqrx # sdr software
+    fm-tune # for audio processing
+    radioboat # internet radio
+    sdrpp # sdr software
+    cubicsdr # sdr software
+
+    # music making
+
+
     # for coding purposes
     tree-sitter # Used with neovim grammars
     gcc
+    libgcc
+    glibc
+    glibcInfo
+    man-pages
     gnumake
     go
     gopls
@@ -106,6 +143,7 @@ in {
     lua-language-server
     luajitPackages.luarocks
     nodejs
+    pnpm
     deno
     zulu
     ruby
@@ -120,16 +158,22 @@ in {
     live-server # html
     # kubernetes development
     kubectl
-    kubernetes-helm
+    krew
+    (kubernetes-helm.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        mv $out/bin/helm $out/bin/helm-kubectl
+      '';
+    }))
     arkade
     k9s
     argocd
-    dotnet-sdk
+    dotnet-sdk_10
     omnisharp-roslyn
     sphinx
 
     # other
-    reaper
+    reaper # DAW
+    helm # vst
     audacity
     obs-studio
     vesktop
