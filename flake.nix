@@ -20,6 +20,10 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-snapd = {
+      url = "github:nix-community/nix-snapd";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     #nixos-muvm-fex = {
     #  url = "github:nrabulinski/nixos-muvm-fex";
     #  inputs.nixpkgs.follows = "nixpkgs";
@@ -120,6 +124,10 @@
           })
           {
             _module.args = {inherit source;};
+          }
+          inputs.nix-snapd.nixosModules.default
+          {
+            services.snap.enable = true;
           }
         ];
       };
