@@ -86,7 +86,7 @@
   programs.xwayland.enable = true;
   programs.dwl = {
     enable = true;
-    package = 
+    #    package = 
   };
 
   environment.sessionVariables = {
@@ -152,4 +152,17 @@
   programs.adb.enable = true;
 
   boot.loader.systemd-boot.configurationLimit = 5;
+
+  networking.wireless.iwd = {
+    enable = true;
+    settings = {
+      IPv6 = {
+        Enabled = true;
+      };
+      Settings = {
+        AutoConnect = true;
+      };
+    };
+  };
+  networking.networkmanager.wireless.backend = "iwd";
 }
