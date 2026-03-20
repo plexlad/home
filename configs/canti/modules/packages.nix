@@ -12,21 +12,6 @@
   #    cp -r $src/* $out/opt/zotero/
   #  '';
   #};
-
-  dwl-patched = pkgs.dwl.overrideAttrs (old: {
-    configH = ../src/dwl/config.h;
-    enableXWayland = true;
-    buildInputs = (old.buildInputs or []) ++ [
-      pkgs.libdrm
-      pkgs.fcft
-    ];
-    patches = (old.patches or []) ++ [
-      (pkgs.fetchpatch {
-        url = "https://codeberg.org/dwl/dwl-patches/raw/branch/main/patches/bar/bar-0.7.patch";
-        sha256 = "sha256-WbT3wp3hIp6ixud9q27F+hn7zq/4be6ZUpGWtCWX9tw=";
-      })
-    ];
-  });
 in {
   home.packages = with pkgs; [
     # system tools
@@ -56,7 +41,6 @@ in {
     # window manager
     # make sure to install the one of your choice on your system!
     sway
-    dwl-patched
     wofi
     waybar
     swaylock
@@ -87,6 +71,7 @@ in {
     rmpc # local music listening client
     zathura # pdf viewer
     ranger # file manager
+    btop # system monitor
     hyprpicker # color picker
     vscodium # for class work
     pavucontrol # volume control
@@ -133,6 +118,8 @@ in {
     libgcc
     glibc
     glibcInfo
+    llvmPackages_22.clang-tools
+    #clang-tools
     man-pages
     gnumake
     go
@@ -141,6 +128,7 @@ in {
     lua
     stylua
     lua-language-server
+    lua52Packages.lua-lsp
     luajitPackages.luarocks
     nodejs
     pnpm
