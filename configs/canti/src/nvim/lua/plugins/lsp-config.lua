@@ -10,6 +10,9 @@ return {
 			vim.lsp.config('lua_ls', { capabilities = capabilities })
 			vim.lsp.config('nil_ls', { capabilities = capabilities })
 			vim.lsp.config('gopls', { capabilities = capabilities })
+      vim.lsp.config('clangd', { capabilities = capabilites })
+      vim.lsp.enable('clangd')
+			vim.lsp.enable('lua_ls')
 			vim.lsp.config('rust_analyzer', {
 				settings = {
 					["rust-analyzer"] = {

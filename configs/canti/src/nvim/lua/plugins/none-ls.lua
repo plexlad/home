@@ -13,6 +13,7 @@ return {
         null.builtins.formatting.alejandra,
         null.builtins.formatting.prettier,
         null.builtins.formatting.typstyle,
+        null.builtins.formatting.clangd_format,
       },
     })
   end,
