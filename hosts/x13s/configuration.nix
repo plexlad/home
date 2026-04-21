@@ -14,9 +14,6 @@
 
   networking.hostName = "armdeck";
 
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
-
   time.timeZone = "America/Denver";
 
   # stuff to get the computer working and looking nice
@@ -117,6 +114,7 @@
     "systemd.show_status=auto"
     "rd.udev.log_priority=3"
     "console=tty1"
+    "ath11k_pci.disable_hw_crypto=1"
   ];
 
   boot.loader.timeout = 3;
@@ -139,30 +137,57 @@
   #programs.steam.enable = true;
   hardware.opengl.enable = true;
 
-  virtualisation.docker = {
-    enable = true;
-    rootless = { enable = true; setSocketVariable = true; };
-  };
+  #  virtualisation.docker = {
+  #    enable = true;
+  #    rootless = { enable = true; setSocketVariable = true; };
+  #  };
 
   services.flatpak.enable = true;
 
   system.stateVersion = "25.05"; # Did you read the comment?
 
   # GrapheneOS install
-  programs.adb.enable = true;
+  #programs.adb.enable = true;
 
   boot.loader.systemd-boot.configurationLimit = 5;
 
-  networking.wireless.iwd = {
-    enable = true;
-    settings = {
-      IPv6 = {
-        Enabled = true;
-      };
-      Settings = {
-        AutoConnect = true;
-      };
+  networking = {
+    networkmanager = {
+      enable = true;
+      #wifi.backend = "iwd";
+    };
+    wireless = {
+      enable = true;
+      #      iwd = {
+      #        enable = true;
+      #        settings = {
+      #          General = {
+      #            EnableNetworkConfiguration = true;
+      #          };
+      #          Scan = {
+      #            DisablePeriodicScan = true;
+      #          };
+      #          DriverQuirks = {
+      #            DefaultInterface = false;
+      #          };
+      #          Network = {
+      #            EnableIPv6 = true;
+      #          };
+      #          Settings = {
+      #            AutoConnect = true;
+      #          };
+      #        };
+      #      };
+      #    };
     };
   };
-  networking.networkmanager.wireless.backend = "iwd";
+
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
+
+  boot.kernelModules = [ "kvm" ];
+  virtualisation.kvmgt.enable = true;
 }

@@ -1,17 +1,4 @@
 {pkgs, lib, ...}: let
-  #zoteroPackage = pkgs.stdenv.mkDerivation {
-  #  name = "zotero";
-  #  version = "8.0-beta.13"
-  #  src = pkgs.fetchurl {
-  #    url = "https://www.zotero.org/download/client/dl?platform=linux-arm64&channel=beta";
-  #    sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-  #  };
-
-  #  buildPhase = "mkdir -p $out/opt/zotero";
-  #  installPhase = ''
-  #    cp -r $src/* $out/opt/zotero/
-  #  '';
-  #};
 in {
   home.packages = with pkgs; [
     # system tools
@@ -80,7 +67,7 @@ in {
     bitwarden-cli
     audacity # audio editing
     prismlauncher # minecraft launcher
-    #zotero # reference manager
+    zotero # reference manager
     chromium # alternative browser
     notesnook # note taking app
     logseq # other testing for note taking
@@ -99,6 +86,7 @@ in {
     signal-desktop # messaging app
     signal-cli # messaging app cli
     hut # sourcehut cli
+    android-tools
 
     # radio
     chirp # for programming radios
@@ -165,6 +153,7 @@ in {
     audacity
     obs-studio
     vesktop
+    stoat-desktop
     fastfetch
     tor
     typst # document preparation system

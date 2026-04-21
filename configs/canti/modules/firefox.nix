@@ -31,6 +31,31 @@
       name = "${name}.xpi";
     };
 in {
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/about" = "firefox.desktop";
+      "x-scheme-handler/unknown" = "firefox.desktop";
+      "x-scheme-handler/logseq" = "Logseq.desktop";
+      "x-scheme-handler/discord" = "vesktop.desktop";
+      "x-scheme-handler/sgnl" = "signal.desktop";
+      "x-scheme-handler/signalcaptcha" = "signal.desktop";
+      "image/png" = "org.gnome.Loupe.desktop";
+      "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+      "audio/flac" = "org.gnome.Decibels.desktop";
+    };
+
+    associations.added = {
+      "image/png" = "org.gnome.Loupe.desktop";
+      "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+      "audio/flac" = "org.gnome.Decibels.desktop";
+    };
+  };
+  home.sessionVariables.DEFAULT_BROWSER = "firefox";
+  home.sessionVariables.BROWSER = "firefox";
   programs.firefox = {
     enable = true;
     languagePacks = ["en-US"];
