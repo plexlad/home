@@ -163,6 +163,8 @@ in {
     # fonts
     maple-mono.variable
     nerd-fonts.jetbrains-mono
+    junicode
+    eb-garamond
 
     # custom wallpaper changer script
     (python3.withPackages (ps:
@@ -172,4 +174,6 @@ in {
       ]))
     libnotify
   ];
+
+  fonts.fontconfig.enable = true;
 }

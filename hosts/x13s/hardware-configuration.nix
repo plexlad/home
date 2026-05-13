@@ -14,7 +14,7 @@
 
   boot.initrd.availableKernelModules = ["nvme" "usb_storage"];
   boot.initrd.kernelModules = [];
-  boot.kernelModules = [];
+  boot.kernelModules = [ "kvm" ];
   boot.extraModulePackages = [];
 
   fileSystems."/" = {
