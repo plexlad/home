@@ -43,7 +43,7 @@
         options = {
           swayOutput = ''            output eDP-1 resolution 1920x1080 position 1920,0
             output DP-1 resolution 1920x1080 position 0,0'';
-          lightCmd = "${pkgs.light}/bin/light";
+          lightCmd = "${pkgs.brightnessctl}/bin/brightnessctl";
         };
       }
       {
