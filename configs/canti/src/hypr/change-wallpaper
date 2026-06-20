@@ -385,8 +385,8 @@ class WallpaperSelector:
                           f",{wallpaper_path}"], 
                           capture_output=True, check=False)
             
-            # Alternative: use swww if available
-            subprocess.run(["swww", "img", str(wallpaper_path),
+            # Alternative: use awww if available
+            subprocess.run(["awww", "img", str(wallpaper_path),
                           "--t", "wipe"],
                           capture_output=True, check=False)
             

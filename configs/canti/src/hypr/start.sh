@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-swww-daemon &
+awww-daemon &
 pywalfox start &
