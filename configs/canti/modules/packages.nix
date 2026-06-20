@@ -1,4 +1,8 @@
-{pkgs, lib, ...}: let
+{
+  pkgs,
+  lib,
+  ...
+}: let
 in {
   home.packages = with pkgs; [
     # system tools
@@ -19,11 +23,12 @@ in {
     impala # wifi tui
     bat # better cat
     wl-clipboard # Make clipboard work
-    swww # wallaper
+    awww # wallaper
     unzip # for extracting files
     killall # for scripts
     muvm # virtual machine manager (steam)
     man
+    tree # file system visualizer
 
     # window manager
     # make sure to install the one of your choice on your system!
@@ -40,8 +45,9 @@ in {
     # utility
     wiremix # pipewire volume mixer
     mixxx # alsa volume mixer
-    protonvpn-gui # vpn
-    proton-vpn-cli # protonvpn cli
+    proton-vpn # vpn
+    proton-vpn-cli # vpn cli
+    proton-pass-cli # pw manager cli
     hydroxide # protonmail email server
     aerc # terminal email client
     pywal16 # colorscheme generation
@@ -99,7 +105,6 @@ in {
 
     # music making
 
-
     # for coding purposes
     tree-sitter # Used with neovim grammars
     gcc
@@ -136,9 +141,11 @@ in {
     kubectl
     krew
     (kubernetes-helm.overrideAttrs (old: {
-      postInstall = (old.postInstall or "") + ''
-        mv $out/bin/helm $out/bin/helm-kubectl
-      '';
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          mv $out/bin/helm $out/bin/helm-kubectl
+        '';
     }))
     arkade
     k9s
@@ -159,6 +166,7 @@ in {
     typst # document preparation system
     typst-live
     #tor-browser
+    glfw
 
     # fonts
     maple-mono.variable
