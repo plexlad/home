@@ -14,7 +14,9 @@
 
   boot.initrd.availableKernelModules = ["nvme" "usb_storage"];
   boot.initrd.kernelModules = [];
-  boot.kernelModules = [ "kvm" ];
+  services.inputplumber.enable = true;
+  services.udev.packages = [ pkgs.game-devices-udev-rules ];
+  boot.kernelModules = [ "kvm" "joydev" "uinput"];
   boot.extraModulePackages = [];
 
   fileSystems."/" = {

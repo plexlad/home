@@ -45,6 +45,7 @@
   };
   fileSystems."/export/data" = {
     device = "/mnt/nfsdata";
+    fsType = "none";
     options = [ "bind" ];
   };
 
@@ -56,7 +57,7 @@
 
     exports = ''
       # Local network
-      /export/data 192.168.1.0/24(rw,sync,no_subtree_check)
+      /export/data 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash)
       # Tailscale
       /export/data 100.64.0.0/10(rw,sync,no_root_squash)
       # immich
@@ -64,8 +65,8 @@
       /export/data/immich-db 100.64.0.0/10(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
       /export/data/immich-redis 100.64.0.0/10(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
       # Perms for Syncthing containers
-      /export/data/syncthing/data *(rw,sunc,no_subtree_check,no_root_squash)
-      /export/data/syncthing 100.64.0.0/10(rw,sunc,no_subtree_check,no_root_squash)
+      /export/data/syncthing/data *(rw,sync,no_subtree_check,no_root_squash)
+      /export/data/syncthing 100.64.0.0/10(rw,sync,no_subtree_check,no_root_squash)
     '';
   };
 

@@ -68,7 +68,13 @@
     systemd
     fex
     #steam
+    waydroid-helper # for setting up android inputs
   ];
+
+  systemd = {
+    packages = [ pkgs.waydroid-helper ];
+    services.waydroid-mount.wantedBy = [ "multi-user.target" ];
+  };
 
   # Added wayland tiling window managers
   programs.sway = {
@@ -137,10 +143,15 @@
   #programs.steam.enable = true;
   hardware.opengl.enable = true;
 
-  #  virtualisation.docker = {
-  #    enable = true;
-  #    rootless = { enable = true; setSocketVariable = true; };
-  #  };
+  #virtualisation.docker = {
+  #  enable = true;
+  #  rootless = { enable = true; setSocketVariable = true; };
+  #};
+
+  # for waydroid
+  virtualisation.waydroid.enable = true;
+  networking.nftables.enable = true;
+  networking.firewall.package = pkgs.iptables-nftables-compat;
 
   services.flatpak.enable = true;
 
@@ -188,6 +199,6 @@
     defaultNetwork.settings.dns_enabled = true;
   };
 
-  boot.kernelModules = [ "kvm" ];
+  boot.kernelModules = [ "kvm" "joydev" ];
   virtualisation.kvmgt.enable = true;
 }
